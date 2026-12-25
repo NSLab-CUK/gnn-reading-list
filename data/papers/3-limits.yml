@@ -1,0 +1,414 @@
+# Papers for the stage "What limits GNNs". Copy a block to add a paper; the README explains each field.
+# priority: essential, recommended or optional. topic: an id from data/topics.yml.
+
+- id: deeper-insights-into-gcns
+  topic: over-smoothing
+  priority: essential
+  name: Deeper Insights into GCNs
+  title: Deeper Insights into Graph Convolutional Networks for Semi-Supervised Learning
+  authors: Li et al.
+  venue: AAAI 2018
+  link: https://arxiv.org/abs/1801.07606
+  note: Identifies graph convolution as Laplacian smoothing and explains why stacking layers mixes node features.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/liqimai/gcn
+
+- id: gcnii
+  topic: over-smoothing
+  priority: essential
+  name: GCNII
+  title: Simple and Deep Graph Convolutional Networks
+  authors: Chen et al.
+  venue: ICML 2020
+  link: https://arxiv.org/abs/2007.02133
+  note: Uses initial residuals and identity mapping to train networks with up to 64 layers.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/chennnM/GCNII
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/gcn2_cora.py
+
+- id: gnns-exponentially-lose-expressive-power
+  topic: over-smoothing
+  priority: recommended
+  name: GNNs Exponentially Lose Expressive Power
+  title: Graph Neural Networks Exponentially Lose Expressive Power for Node Classification
+  authors: Oono and Suzuki
+  venue: ICLR 2020
+  link: https://arxiv.org/abs/1905.10947
+  note: Theoretical account of over-smoothing in deep GCNs through the spectrum of the graph.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/delta2323/gnn-asymptotics
+
+- id: dropedge
+  topic: over-smoothing
+  priority: recommended
+  name: DropEdge
+  title: 'DropEdge: Towards Deep Graph Convolutional Networks on Node Classification'
+  authors: Rong et al.
+  venue: ICLR 2020
+  link: https://arxiv.org/abs/1907.10903
+  note: Randomly removes edges in training to slow over-smoothing and reduce overfitting.
+  support:
+  - label: 'Video: Farshad Noravesh (10 min)'
+    url: https://www.youtube.com/watch?v=hHGKJ7wfmYQ
+  - label: 'Code: official'
+    url: https://github.com/DropEdge/DropEdge
+
+- id: pairnorm
+  topic: over-smoothing
+  priority: recommended
+  name: PairNorm
+  title: 'PairNorm: Tackling Oversmoothing in GNNs'
+  authors: Zhao and Akoglu
+  venue: ICLR 2020
+  link: https://arxiv.org/abs/1909.12223
+  note: Normalisation layer that keeps total pairwise feature distance roughly constant.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/LingxiaoShawn/PairNorm
+
+- id: appnp
+  topic: over-smoothing
+  priority: recommended
+  name: APPNP
+  title: 'Predict then Propagate: Graph Neural Networks meet Personalized PageRank'
+  authors: Gasteiger et al.
+  venue: ICLR 2019
+  link: https://arxiv.org/abs/1810.05997
+  note: Separates prediction from personalised-PageRank propagation to widen the receptive field.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/gasteigerjo/ppnp
+  - label: 'Notebook: simple example, by the authors'
+    url: https://github.com/gasteigerjo/ppnp/blob/master/simple_example_pytorch.ipynb
+
+- id: a-survey-on-oversmoothing-in-gnns
+  topic: over-smoothing
+  priority: recommended
+  name: A Survey on Oversmoothing in GNNs
+  title: A Survey on Oversmoothing in Graph Neural Networks
+  authors: Rusch et al.
+  venue: arXiv 2023
+  link: https://arxiv.org/abs/2303.10993
+  note: Gives an axiomatic definition of over-smoothing and compares measures and remedies.
+
+- id: grand
+  topic: over-smoothing
+  priority: optional
+  name: GRAND
+  title: 'GRAND: Graph Neural Diffusion'
+  authors: Chamberlain et al.
+  venue: ICML 2021
+  link: https://arxiv.org/abs/2106.10934
+  note: Treats message passing as a discretised diffusion equation.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/twitter-research/graph-neural-pde
+
+- id: on-the-bottleneck-of-gnns
+  topic: over-squashing
+  priority: essential
+  name: On the Bottleneck of GNNs
+  title: On the Bottleneck of Graph Neural Networks and its Practical Implications
+  authors: Alon and Yahav
+  venue: ICLR 2021
+  link: https://arxiv.org/abs/2006.05205
+  note: 'Names over-squashing: exponentially many messages are compressed into fixed-size vectors.'
+  support:
+  - label: 'Video: 1urialon (10 min)'
+    url: https://www.youtube.com/watch?v=vrLsEwzZTCQ
+  - label: 'Video: Hannes Stärk (87 min)'
+    url: https://www.youtube.com/watch?v=XQHfkHTAo0s
+  - label: 'Code: official'
+    url: https://github.com/tech-srl/bottleneck
+
+- id: over-squashing-and-bottlenecks-via-curvature
+  topic: over-squashing
+  priority: essential
+  name: Over-squashing and Bottlenecks via Curvature
+  title: Understanding over-squashing and bottlenecks on graphs via curvature
+  authors: Topping et al.
+  venue: ICLR 2022
+  link: https://arxiv.org/abs/2111.14522
+  note: Traces bottlenecks to negatively curved edges and proposes curvature-based rewiring.
+  support:
+  - label: 'Video: The AI Epiphany (53 min)'
+    url: https://www.youtube.com/watch?v=zpDdvI95igc
+  - label: 'Video: Hannes Stärk (100 min)'
+    url: https://www.youtube.com/watch?v=k3Przn9tbYE
+  - label: 'Code: official'
+    url: https://github.com/jctops/understanding-oversquashing
+
+- id: borf
+  topic: over-squashing
+  priority: recommended
+  name: BORF (Ollivier-Ricci Curvature)
+  title: Revisiting Over-smoothing and Over-squashing Using Ollivier-Ricci Curvature
+  authors: Nguyen et al.
+  venue: ICML 2023
+  link: https://arxiv.org/abs/2211.15779
+  note: Links over-smoothing to positive curvature and over-squashing to negative curvature, and rewires the graph to reduce both.
+  support:
+  - label: 'Video: background lecture on curvature and over-squashing, Francesco Di Giovanni (88 min)'
+    url: https://www.youtube.com/watch?v=pJyFg9NF7LQ
+  - label: 'Code: official'
+    url: https://github.com/hieubkvn123/revisiting-gnn-curvature
+
+- id: on-over-squashing-width-depth-and-topology
+  topic: over-squashing
+  priority: recommended
+  name: 'On Over-Squashing: Width, Depth, and Topology'
+  title: 'On Over-Squashing in Message Passing Neural Networks: The Impact of Width, Depth, and Topology'
+  authors: Di Giovanni et al.
+  venue: ICML 2023
+  link: https://arxiv.org/abs/2302.02941
+  note: Separates the effects of width, depth and topology; topology matters most.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/lrnzgiusti/on-oversquashing
+  - label: 'Notebook: signal propagation experiment'
+    url: https://github.com/lrnzgiusti/on-oversquashing/blob/main/notebooks/Signal_Propagation_Experiment.ipynb
+
+- id: fosr
+  topic: over-squashing
+  priority: recommended
+  name: FoSR
+  title: 'FoSR: First-order spectral rewiring for addressing oversquashing in GNNs'
+  authors: Karhadkar et al.
+  venue: ICLR 2023
+  link: https://arxiv.org/abs/2210.11790
+  note: Adds edges that increase the spectral gap, and uses relational layers to limit over-smoothing.
+  support:
+  - label: 'Video: Farshad Noravesh (6 min)'
+    url: https://www.youtube.com/watch?v=FAKOFxZbkRQ
+  - label: 'Code: official'
+    url: https://github.com/kedar2/FoSR
+
+- id: long-range-graph-benchmark
+  topic: over-squashing
+  priority: recommended
+  name: Long Range Graph Benchmark
+  title: Long Range Graph Benchmark
+  authors: Dwivedi et al.
+  venue: NeurIPS 2022
+  link: https://arxiv.org/abs/2206.08164
+  note: Five datasets intended to require long-range interaction. Pair it with its reassessment in the discussion section.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/vijaydwivedi75/lrgb
+
+- id: drew
+  topic: over-squashing
+  priority: optional
+  name: DRew
+  title: 'DRew: Dynamically Rewired Message Passing with Delay'
+  authors: Gutteridge et al.
+  venue: ICML 2023
+  link: https://arxiv.org/abs/2305.08018
+  note: Rewires gradually across layers and adds delayed messages between distant nodes.
+  support:
+  - label: 'Video: Hannes Stärk (59 min)'
+    url: https://www.youtube.com/watch?v=FvYjpbAz57U
+  - label: 'Code: official'
+    url: https://github.com/BenGutteridge/DRew
+
+- id: h2gcn
+  topic: heterophily
+  priority: essential
+  name: H2GCN (Beyond Homophily)
+  title: 'Beyond Homophily in Graph Neural Networks: Current Limitations and Effective Designs'
+  authors: Zhu et al.
+  venue: NeurIPS 2020
+  link: https://arxiv.org/abs/2006.11468
+  note: Shows where GNNs fail under heterophily and proposes three design principles.
+  support:
+  - label: 'Video: Jiong Zhu (3 min)'
+    url: https://www.youtube.com/watch?v=Yk3RGrKQ9tA
+  - label: 'Code: official'
+    url: https://github.com/GemsLab/H2GCN
+
+- id: geom-gcn
+  topic: heterophily
+  priority: recommended
+  name: Geom-GCN
+  title: 'Geom-GCN: Geometric Graph Convolutional Networks'
+  authors: Pei et al.
+  venue: ICLR 2020
+  link: https://arxiv.org/abs/2002.05287
+  note: Aggregates in a latent geometric space. Its datasets became standard and were later criticised.
+  support:
+  - label: 'Video: Farshad Noravesh (6 min)'
+    url: https://www.youtube.com/watch?v=Ojldp_OEJ-8
+  - label: 'Code: official'
+    url: https://github.com/bingzhewei/geom-gcn
+
+- id: gpr-gnn
+  topic: heterophily
+  priority: recommended
+  name: GPR-GNN
+  title: Adaptive Universal Generalized PageRank Graph Neural Network
+  authors: Chien et al.
+  venue: ICLR 2021
+  link: https://arxiv.org/abs/2006.07988
+  note: Learns signed propagation weights that adapt to homophilic or heterophilic graphs.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/jianhao2016/GPRGNN
+
+- id: fagcn
+  topic: heterophily
+  priority: recommended
+  name: FAGCN
+  title: Beyond Low-frequency Information in Graph Convolutional Networks
+  authors: Bo et al.
+  venue: AAAI 2021
+  link: https://arxiv.org/abs/2101.00797
+  note: Lets attention coefficients be negative so that high-frequency signals survive.
+  support:
+  - label: 'Video: Farshad Noravesh (8 min)'
+    url: https://www.youtube.com/watch?v=rHSHqL6vil4
+  - label: 'Code: official'
+    url: https://github.com/bdy9527/FAGCN
+
+- id: is-homophily-a-necessity-for-gnns
+  topic: heterophily
+  priority: recommended
+  name: Is Homophily a Necessity for GNNs?
+  title: Is Homophily a Necessity for Graph Neural Networks?
+  authors: Ma et al.
+  venue: ICLR 2022
+  link: https://arxiv.org/abs/2106.06134
+  note: Shows that a plain GCN can do well on some heterophilic graphs.
+
+- id: linkx
+  topic: heterophily
+  priority: optional
+  name: LINKX
+  title: 'Large Scale Learning on Non-Homophilous Graphs: New Benchmarks and Strong Simple Methods'
+  authors: Lim et al.
+  venue: NeurIPS 2021
+  link: https://arxiv.org/abs/2110.14446
+  note: Provides larger non-homophilous datasets and a simple, strong baseline.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/CUAI/Non-Homophily-Large-Scale
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/linkx.py
+
+- id: gnns-for-graphs-with-heterophily-a-survey
+  topic: heterophily
+  priority: optional
+  name: 'GNNs for Graphs with Heterophily: A Survey'
+  title: 'Graph Neural Networks for Graphs with Heterophily: A Survey'
+  authors: Zheng et al.
+  venue: IEEE TKDE 2026
+  link: https://arxiv.org/abs/2202.07082
+  note: Survey of heterophily-aware models, for use once the core papers are familiar.
+  support:
+  - label: 'Code: list of heterophily GNNs'
+    url: https://github.com/alexfanjn/Graph-Neural-Networks-With-Heterophily
+
+- id: gin
+  topic: expressive-power
+  priority: essential
+  name: GIN (How Powerful are GNNs?)
+  title: How Powerful are Graph Neural Networks?
+  authors: Xu et al.
+  venue: ICLR 2019
+  link: https://arxiv.org/abs/1810.00826
+  note: Shows that message passing is at most as powerful as the 1-WL test, and builds a model that reaches it.
+  support:
+  - label: 'Video: WelcomeAIOverlords (25 min)'
+    url: https://www.youtube.com/watch?v=fDgMLidNLN8
+  - label: 'Video: Federico Barbero (9 min)'
+    url: https://www.youtube.com/watch?v=AJG1K0dbpes
+  - label: 'Code: official'
+    url: https://github.com/weihua916/powerful-gnns
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/mutag_gin.py
+
+- id: k-gnn
+  topic: expressive-power
+  priority: essential
+  name: k-GNN (Weisfeiler and Leman Go Neural)
+  title: 'Weisfeiler and Leman Go Neural: Higher-order Graph Neural Networks'
+  authors: Morris et al.
+  venue: AAAI 2019
+  link: https://arxiv.org/abs/1810.02244
+  note: Establishes the same 1-WL link independently and proposes higher-order GNNs.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/chrsmrrs/k-gnn
+
+- id: wl-go-machine-learning-the-story-so-far
+  topic: expressive-power
+  priority: recommended
+  name: 'WL Go Machine Learning: The Story So Far'
+  title: 'Weisfeiler and Leman go Machine Learning: The Story so far'
+  authors: Morris et al.
+  venue: JMLR 2023
+  link: https://arxiv.org/abs/2112.09992
+  note: Survey of WL-based methods. The best map before entering the expressiveness literature.
+
+- id: cluster-gcn
+  topic: scalability
+  priority: essential
+  name: Cluster-GCN
+  title: 'Cluster-GCN: An Efficient Algorithm for Training Deep and Large Graph Convolutional Networks'
+  authors: Chiang et al.
+  venue: KDD 2019
+  link: https://arxiv.org/abs/1905.07953
+  note: Forms mini-batches from graph clusters to limit neighbourhood explosion.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/google-research/google-research/tree/master/cluster_gcn
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/cluster_gcn_reddit.py
+  - label: 'Notebook: scaling GNNs in PyG'
+    url: https://colab.research.google.com/drive/1XAjcjRHrSR_ypCk_feIWFbcBKyT4Lirs
+
+- id: graphsaint
+  topic: scalability
+  priority: recommended
+  name: GraphSAINT
+  title: 'GraphSAINT: Graph Sampling Based Inductive Learning Method'
+  authors: Zeng et al.
+  venue: ICLR 2020
+  link: https://arxiv.org/abs/1907.04931
+  note: Samples subgraphs and corrects the resulting bias with normalisation.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/GraphSAINT/GraphSAINT
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/graph_saint.py
+
+- id: sign
+  topic: scalability
+  priority: recommended
+  name: SIGN
+  title: 'SIGN: Scalable Inception Graph Neural Networks'
+  authors: Frasca et al.
+  venue: ICML Workshop 2020
+  link: https://arxiv.org/abs/2004.11198
+  note: Precomputes multi-hop features so that training needs no message passing.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/twitter-research/sign
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/sign.py
+
+- id: gnnautoscale
+  topic: scalability
+  priority: optional
+  name: GNNAutoScale
+  title: 'GNNAutoScale: Scalable and Expressive Graph Neural Networks via Historical Embeddings'
+  authors: Fey et al.
+  venue: ICML 2021
+  link: https://arxiv.org/abs/2106.05609
+  note: Uses historical embeddings to keep memory constant with respect to input graph size.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/rusty1s/pyg_autoscale

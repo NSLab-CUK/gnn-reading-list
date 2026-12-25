@@ -1,0 +1,131 @@
+# Books and benchmarks on the Courses page. Each group shows one icon: book or benchmark.
+# note: one short sentence that says when to use it. Say so if it is not free.
+
+- group: Books on graph neural networks
+  icon: book
+  links:
+  - label: Hamilton, Graph Representation Learning
+    url: https://cs.mcgill.ca/~wlh/grl_book/
+    note: Start here. Short, and covers embeddings, GNNs and graph generation. Free draft.
+  - label: Ma and Tang, Deep Learning on Graphs
+    url: https://yaoma24.github.io/dlg_book/
+    note: More detail on filtering, pooling, robustness, scalability and applications. Free draft.
+  - label: Bronstein et al., Geometric Deep Learning
+    url: https://geometricdeeplearning.com/
+    note: Explains GNNs, CNNs and transformers through symmetry. More mathematical. Free.
+  - label: 'Wu et al., Graph Neural Networks: Foundations, Frontiers, and Applications'
+    url: https://graph-neural-networks.github.io/
+    note: A reference with one chapter per topic, each by different authors. Free chapter PDFs.
+  - label: CS224W lecture notes, Autumn 2024 (Leni Aniva)
+    url: https://archives.leni.sh/stanford/CS224w.pdf
+    note: Unofficial notes that follow the Stanford lectures. Free.
+
+- group: Background and hands-on books
+  icon: book
+  links:
+  - label: Prince, Understanding Deep Learning
+    url: https://udlbook.github.io/udlbook/
+    note: For the deep learning you need first. It also has a chapter on GNNs. Free.
+  - label: Barabási, Network Science
+    url: https://networksciencebook.com/
+    note: Degree distributions, hubs, communities and robustness, with many pictures. Free online.
+  - label: Easley and Kleinberg, Networks, Crowds, and Markets
+    url: https://www.cs.cornell.edu/home/kleinber/networks-book/
+    note: Homophily, influence and cascades in social networks. Little mathematics needed. Free draft.
+  - label: Leskovec et al., Mining of Massive Datasets
+    url: http://www.mmds.org/
+    note: Chapters on PageRank, recommendation and mining social graphs. Free.
+  - label: Spielman, Spectral and Algebraic Graph Theory
+    url: http://cs-www.cs.yale.edu/homes/spielman/sagt/
+    note: Laplacians, eigenvalues and Cheeger’s inequality, for spectral GNNs and over-squashing. Free draft.
+  - label: Sáez de Ocáriz Borde and Bronstein, Mathematical Foundations of Geometric Deep Learning
+    url: https://arxiv.org/abs/2508.02723
+    note: A 78-page review of the mathematics behind geometric deep learning. Free.
+  - label: Labonne, Hands-On Graph Neural Networks Using Python
+    url: https://github.com/PacktPublishing/Hands-On-Graph-Neural-Networks-Using-Python
+    note: Learn by coding in PyTorch. The book is paid, but its code is free.
+
+- group: General benchmarks
+  icon: benchmark
+  links:
+  - label: Open Graph Benchmark (OGB)
+    url: https://ogb.stanford.edu/
+    note: The usual first choice for node, link and graph tasks, with fixed splits and leaderboards.
+  - label: OGB Large-Scale Challenge
+    url: https://ogb.stanford.edu/docs/lsc/
+    note: Very large graphs, for methods that claim to scale.
+  - label: Benchmarking GNNs
+    url: https://github.com/graphdeeplearning/benchmarking-gnns
+    note: ZINC, CLUSTER, PATTERN and others, compared with fixed parameter budgets.
+  - label: TUDataset
+    url: https://chrsmrrs.github.io/datasets/
+    note: Many graph classification sets. Many are small, so use repeated cross-validation.
+  - label: GraphLand
+    url: https://github.com/yandex-research/graphland
+    note: Node prediction on graphs from industry, beyond citation networks. NeurIPS 2025.
+  - label: GraphBench
+    url: https://github.com/graphbench/package
+    note: Newer suite that covers social networks, chip design, algorithms and weather. ICML 2026.
+
+- group: Benchmarks by research problem
+  icon: benchmark
+  links:
+  - label: Long Range Graph Benchmark (LRGB)
+    url: https://github.com/vijaydwivedi75/lrgb
+    note: Long-range tasks. Compare with the reassessed baselines linked on its page.
+  - label: Cleaner heterophilous datasets
+    url: https://github.com/yandex-research/heterophilous-graphs
+    note: Heterophily. Five datasets that avoid problems found in the older ones.
+  - label: BREC
+    url: https://github.com/GraphPKU/BREC
+    note: Expressive power. 400 pairs of graphs that a model must tell apart.
+  - label: HeaRT
+    url: https://github.com/Juanhui28/HeaRT
+    note: Link prediction, with harder and more realistic negative samples.
+  - label: Temporal Graph Benchmark (TGB)
+    url: https://tgb.complexdatalab.com/
+    note: Graphs that change over time, including temporal knowledge graphs.
+  - label: GOOD
+    url: https://github.com/divelab/GOOD
+    note: Out-of-distribution generalisation, when test graphs differ from training graphs.
+  - label: Graph Robustness Benchmark
+    url: https://github.com/THUDM/grb
+    note: Adversarial attacks and defences.
+  - label: GraphXAI
+    url: https://github.com/mims-harvard/GraphXAI
+    note: Explanations, tested on data where the right explanation is known.
+
+- group: Benchmarks by application
+  icon: benchmark
+  links:
+  - label: Therapeutics Data Commons
+    url: https://tdcommons.ai/
+    note: Drug discovery tasks, with splits and leaderboards.
+  - label: Open Catalyst Project
+    url: https://opencatalystproject.org/
+    note: Energies and forces for catalyst surfaces (OC20 and OC22).
+  - label: Matbench Discovery
+    url: https://matbench-discovery.materialsproject.org/
+    note: Predicting stable new materials, with a live leaderboard.
+  - label: GADBench
+    url: https://github.com/squareRoot3/GADBench
+    note: Fraud and anomaly detection. Includes tree-based baselines.
+  - label: RelBench
+    url: https://github.com/stanford-star/relbench
+    note: Predictions on relational databases turned into graphs.
+  - label: CS-TAG
+    url: https://github.com/sktsherlock/TAG-Benchmark
+    note: Graphs with text on their nodes, for work with language models.
+  - label: CLRS
+    url: https://github.com/google-deepmind/clrs
+    note: Learning to imitate classical algorithms, such as sorting and shortest paths.
+
+- group: Before you report a result
+  icon: benchmark
+  links:
+  - label: Graph Learning Benchmarks, a living leaderboard
+    url: https://graphlearningbenchmarks.github.io/
+    note: Published results by dataset, so you can see if your baselines are too weak. In development, and collected automatically, so check the papers.
+  - label: A Fair Comparison of GNNs for Graph Classification
+    url: https://github.com/diningphil/gnn-comparison
+    note: Code for a fair protocol, with model selection kept apart from testing. ICLR 2020.

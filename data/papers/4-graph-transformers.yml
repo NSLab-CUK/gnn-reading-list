@@ -1,0 +1,340 @@
+# Papers for the stage "Graph transformers". Copy a block to add a paper; the README explains each field.
+# priority: essential, recommended or optional. topic: an id from data/topics.yml.
+
+- id: attention-is-all-you-need
+  topic: graph-transformers
+  priority: essential
+  name: Attention Is All You Need
+  title: Attention Is All You Need
+  authors: Vaswani et al.
+  venue: NeurIPS 2017
+  link: https://arxiv.org/abs/1706.03762
+  note: 'Prerequisite: self-attention, multi-head attention and positional encoding.'
+  support:
+  - label: 'Video: Yannic Kilcher (27 min)'
+    url: https://www.youtube.com/watch?v=iDulhoQ2pro
+  - label: 'Article: The Illustrated Transformer'
+    url: https://jalammar.github.io/illustrated-transformer/
+  - label: 'Notebook: The Annotated Transformer'
+    url: https://colab.research.google.com/github/harvardnlp/annotated-transformer/blob/master/AnnotatedTransformer.ipynb
+  - label: 'Notebook: Transformers, UvA'
+    url: https://colab.research.google.com/github/phlippe/uvadlc_notebooks/blob/master/docs/tutorial_notebooks/tutorial6/Transformers_and_MHAttention.ipynb
+
+- id: a-generalization-of-transformer-networks-to-graphs
+  topic: graph-transformers
+  priority: essential
+  name: A Generalization of Transformer Networks to Graphs
+  title: A Generalization of Transformer Networks to Graphs
+  authors: Dwivedi and Bresson
+  venue: AAAI Workshop 2021
+  link: https://arxiv.org/abs/2012.09699
+  note: Restricts attention to neighbours and uses Laplacian eigenvectors as positions.
+  support:
+  - label: 'Video: SCSE-GSC Nanyang Technological University (44 min)'
+    url: https://www.youtube.com/watch?v=h-_HNeBmaaU
+  - label: 'Code: official'
+    url: https://github.com/graphdeeplearning/graphtransformer
+  - label: 'Notebook: Graph Transformer in DGL'
+    url: https://colab.research.google.com/github/dmlc/dgl/blob/master/notebooks/sparse/graph_transformer.ipynb
+
+- id: graphormer
+  topic: graph-transformers
+  priority: essential
+  name: Graphormer
+  title: Do Transformers Really Perform Bad for Graph Representation?
+  authors: Ying et al.
+  venue: NeurIPS 2021
+  link: https://arxiv.org/abs/2106.05234
+  note: Adds centrality, shortest-path and edge encodings to full attention.
+  support:
+  - label: 'Video: The AI Epiphany (39 min)'
+    url: https://www.youtube.com/watch?v=xQ5ltOOxoFg
+  - label: 'Code: official'
+    url: https://github.com/microsoft/Graphormer
+  - label: 'Tutorial: graph classification, Hugging Face'
+    url: https://huggingface.co/blog/graphml-classification
+  - label: 'Notebook: graph classification, Hugging Face'
+    url: https://colab.research.google.com/github/huggingface/blog/blob/main/notebooks/graphml-classification.ipynb
+
+- id: san
+  topic: graph-transformers
+  priority: recommended
+  name: SAN
+  title: Rethinking Graph Transformers with Spectral Attention
+  authors: Kreuzer et al.
+  venue: NeurIPS 2021
+  link: https://arxiv.org/abs/2106.03893
+  note: Learns positional encodings from the full Laplacian spectrum.
+  support:
+  - label: 'Video: Hannes Stärk (79 min)'
+    url: https://www.youtube.com/watch?v=51_K8RDVlXY
+  - label: 'Code: official'
+    url: https://github.com/DevinKreuzer/SAN
+
+- id: attending-to-graph-transformers
+  topic: graph-transformers
+  priority: recommended
+  name: Attending to Graph Transformers
+  title: Attending to Graph Transformers
+  authors: Müller et al.
+  venue: TMLR 2024
+  link: https://arxiv.org/abs/2302.04181
+  note: Taxonomy and empirical probe of what graph transformers actually capture.
+  support:
+  - label: 'Video: Transformers Reading Group @ Mila (43 min)'
+    url: https://www.youtube.com/watch?v=BuNXQIzLBWc
+  - label: 'Code: official'
+    url: https://github.com/luis-mueller/probing-graph-transformers
+
+- id: graph-transformers-a-survey
+  topic: graph-transformers
+  priority: optional
+  name: 'Graph Transformers: A Survey'
+  title: 'Graph Transformers: A Survey'
+  authors: Shehzad et al.
+  venue: IEEE TNNLS 2026
+  link: https://arxiv.org/abs/2407.09777
+  note: Recent survey for checking which design families you have not yet met.
+
+- id: graphgps
+  topic: hybrid-transformers
+  priority: essential
+  name: GraphGPS
+  title: Recipe for a General, Powerful, Scalable Graph Transformer
+  authors: Rampášek et al.
+  venue: NeurIPS 2022
+  link: https://arxiv.org/abs/2205.12454
+  note: 'Modular recipe: positional or structural encoding, a local GNN and global attention in each layer.'
+  support:
+  - label: 'Video: Hannes Stärk (104 min)'
+    url: https://www.youtube.com/watch?v=uabCHeisNJs
+  - label: 'Code: official'
+    url: https://github.com/rampasek/GraphGPS
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/graph_gps.py
+  - label: 'Tutorial: Graph Transformer in PyG'
+    url: https://pytorch-geometric.readthedocs.io/en/latest/tutorial/graph_transformer.html
+
+- id: graphtrans
+  topic: hybrid-transformers
+  priority: recommended
+  name: GraphTrans
+  title: Representing Long-Range Context for Graph Neural Networks with Global Attention
+  authors: Wu et al.
+  venue: NeurIPS 2021
+  link: https://arxiv.org/abs/2201.08821
+  note: Places a Transformer on top of a GNN to capture long-range context.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/ucbrise/graphtrans
+
+- id: on-the-connection-between-mpnn-and-graph-transformer
+  topic: hybrid-transformers
+  priority: recommended
+  name: On the Connection Between MPNN and Graph Transformer
+  title: On the Connection Between MPNN and Graph Transformer
+  authors: Cai et al.
+  venue: ICML 2023
+  link: https://arxiv.org/abs/2301.11956
+  note: Shows that message passing with a virtual node can approximate certain attention layers.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/Chen-Cai-OSU/MPNN-GT-Connection
+
+- id: hgt
+  topic: hybrid-transformers
+  priority: optional
+  name: HGT
+  title: Heterogeneous Graph Transformer
+  authors: Hu et al.
+  venue: WWW 2020
+  link: https://arxiv.org/abs/2003.01332
+  note: Type-dependent attention with sampling for web-scale heterogeneous graphs.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/acbull/pyHGT
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/hetero/hgt_dblp.py
+
+- id: sat
+  topic: structure-aware-transformers
+  priority: essential
+  name: SAT (Structure-Aware Transformer)
+  title: Structure-Aware Transformer for Graph Representation Learning
+  authors: Chen et al.
+  venue: ICML 2022
+  link: https://arxiv.org/abs/2202.03036
+  note: Computes attention from subgraph representations instead of single-node features.
+  support:
+  - label: 'Video: Farshad Noravesh (9 min)'
+    url: https://www.youtube.com/watch?v=CF878Ri2E-U
+  - label: 'Code: official'
+    url: https://github.com/BorgwardtLab/SAT
+
+- id: lspe
+  topic: structure-aware-transformers
+  priority: recommended
+  name: LSPE
+  title: Graph Neural Networks with Learnable Structural and Positional Representations
+  authors: Dwivedi et al.
+  venue: ICLR 2022
+  link: https://arxiv.org/abs/2110.07875
+  note: Learns structural and positional representations separately from node features.
+  support:
+  - label: 'Video: Xavier Bresson (30 min)'
+    url: https://www.youtube.com/watch?v=hADjUl4ymoQ
+  - label: 'Video: Hannes Stärk (87 min)'
+    url: https://www.youtube.com/watch?v=wufoN1p8a6A
+  - label: 'Code: official'
+    url: https://github.com/vijaydwivedi75/gnn-lspe
+
+- id: signnet-basisnet
+  topic: structure-aware-transformers
+  priority: recommended
+  name: SignNet / BasisNet
+  title: Sign and Basis Invariant Networks for Spectral Graph Representation Learning
+  authors: Lim et al.
+  venue: ICLR 2023
+  link: https://arxiv.org/abs/2202.13013
+  note: Makes networks invariant to the sign and basis ambiguity of eigenvectors.
+  support:
+  - label: 'Video: Hannes Stärk (90 min)'
+    url: https://www.youtube.com/watch?v=XSMmzMrFsdY
+  - label: 'Code: official'
+    url: https://github.com/cptq/SignNet-BasisNet
+
+- id: grit
+  topic: structure-aware-transformers
+  priority: recommended
+  name: GRIT
+  title: Graph Inductive Biases in Transformers without Message Passing
+  authors: Ma et al.
+  venue: ICML 2023
+  link: https://arxiv.org/abs/2305.17589
+  note: Injects graph inductive bias through random-walk encodings, without explicit message passing.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/LiamMa/GRIT
+
+- id: ugt
+  topic: structure-aware-transformers
+  priority: recommended
+  name: UGT (Unified Graph Transformer)
+  title: Transitivity-Preserving Graph Representation Learning for Bridging Local Connectivity and Role-Based Similarity
+  authors: Hoang and Lee
+  venue: AAAI 2024
+  link: https://arxiv.org/abs/2308.09517
+  note: Adds virtual edges between distant nodes with similar structure, so that attention covers both local connectivity and node roles.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/NSLab-CUK/Unified-Graph-Transformer
+
+- id: tokengt
+  topic: structure-aware-transformers
+  priority: optional
+  name: TokenGT
+  title: Pure Transformers are Powerful Graph Learners
+  authors: Kim et al.
+  venue: NeurIPS 2022
+  link: https://arxiv.org/abs/2207.02505
+  note: Feeds nodes and edges as plain tokens to a standard Transformer.
+  support:
+  - label: 'Video: Hannes Stärk (100 min)'
+    url: https://www.youtube.com/watch?v=7YfjP5SrDa8
+  - label: 'Code: official'
+    url: https://github.com/jw9730/tokengt
+
+- id: nagphormer
+  topic: scalable-transformers
+  priority: essential
+  name: NAGphormer
+  title: 'NAGphormer: A Tokenized Graph Transformer for Node Classification in Large Graphs'
+  authors: Chen et al.
+  venue: ICLR 2023
+  link: https://arxiv.org/abs/2206.04910
+  note: Turns each node into a sequence of hop-wise tokens, which allows ordinary mini-batches.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/JHL-HUST/NAGphormer
+
+- id: exphormer
+  topic: scalable-transformers
+  priority: essential
+  name: Exphormer
+  title: 'Exphormer: Sparse Transformers for Graphs'
+  authors: Shirzad et al.
+  venue: ICML 2023
+  link: https://arxiv.org/abs/2303.06147
+  note: Sparse attention built from local edges, expander graphs and virtual nodes.
+  support:
+  - label: 'Video: Gabriel Mongaras (29 min)'
+    url: https://www.youtube.com/watch?v=yRfgibfZALU
+  - label: 'Code: official'
+    url: https://github.com/hamed1375/Exphormer
+
+- id: ans-gt
+  topic: scalable-transformers
+  priority: recommended
+  name: ANS-GT
+  title: Hierarchical Graph Transformer with Adaptive Node Sampling
+  authors: Zhang et al.
+  venue: NeurIPS 2022
+  link: https://arxiv.org/abs/2210.03930
+  note: Chooses which nodes to attend to with an adaptive, bandit-based sampler.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/zaixizhang/ANS-GT
+
+- id: nodeformer
+  topic: scalable-transformers
+  priority: recommended
+  name: NodeFormer
+  title: 'NodeFormer: A Scalable Graph Structure Learning Transformer for Node Classification'
+  authors: Wu et al.
+  venue: NeurIPS 2022
+  link: https://arxiv.org/abs/2306.08385
+  note: Linear-complexity all-pair message passing through a kernelised Gumbel-Softmax.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/qitianwu/NodeFormer
+
+- id: sgformer
+  topic: scalable-transformers
+  priority: recommended
+  name: SGFormer
+  title: 'SGFormer: Simplifying and Empowering Transformers for Large-Graph Representations'
+  authors: Wu et al.
+  venue: NeurIPS 2023
+  link: https://arxiv.org/abs/2306.10759
+  note: Shows that a single linear attention layer can suffice on large graphs.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/qitianwu/SGFormer
+
+- id: polynormer
+  topic: scalable-transformers
+  priority: optional
+  name: Polynormer
+  title: 'Polynormer: Polynomial-Expressive Graph Transformer in Linear Time'
+  authors: Deng et al.
+  venue: ICLR 2024
+  link: https://arxiv.org/abs/2403.01232
+  note: Linear-complexity model that learns high-degree polynomials of its inputs.
+  support:
+  - label: 'Video: Cornell Zhang Research Group (5 min)'
+    url: https://www.youtube.com/watch?v=xQ2d6U630Dg
+  - label: 'Code: official'
+    url: https://github.com/cornell-zhang/Polynormer
+
+- id: even-sparser-graph-transformers
+  topic: scalable-transformers
+  priority: optional
+  name: Even Sparser Graph Transformers
+  title: Even Sparser Graph Transformers
+  authors: Shirzad et al.
+  venue: NeurIPS 2024
+  link: https://arxiv.org/abs/2411.16278
+  note: Uses a small network's attention scores to sparsify the training of a larger one.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/hamed1375/Sp_Exphormer

@@ -1,0 +1,57 @@
+# Vocabulary on the Concepts page. equation is optional and uses LaTeX.
+# In the text, write maths between dollar signs, for example $k$.
+# Keep LaTeX in plain or single-quoted text, so that backslashes stay as they are.
+
+- name: Graph, features and matrices
+  text: A graph has nodes, edges and usually a feature vector per node. The adjacency matrix $A$ stores edges, $D$ stores degrees, and the Laplacian $L$ measures how much a signal changes across edges.
+  equation: L=D-A
+  topic: orientation
+
+- name: Permutation symmetry
+  text: Node numbering is arbitrary. Graph-level outputs must not change when nodes are renumbered (invariance), and node-level outputs must be renumbered in the same way (equivariance).
+  equation: f(PAP^{\top},PX)=P\,f(A,X)
+  topic: orientation
+
+- name: Tasks and settings
+  text: Predictions can target nodes, edges or whole graphs. In the transductive setting test nodes are visible during training; in the inductive setting they are not.
+  topic: spatial-gnns
+
+- name: Message passing
+  text: Each layer computes messages from neighbours, aggregates them with an order-independent function, and updates the node.
+  equation: h_v'=U\Bigl(h_v,\bigoplus_{u\in N(v)}M(h_v,h_u)\Bigr)
+  topic: spatial-gnns
+
+- name: Spectral and spatial views
+  text: Spectral models filter a signal in the Laplacian eigenbasis. Spatial models aggregate over neighbourhoods. A polynomial filter of degree $K$ belongs to both, because it only uses $K$-hop neighbours.
+  equation: g(L)\,x=\sum_{k=0}^{K}\theta_k L^k x
+  topic: spectral-gnns
+
+- name: Receptive field
+  text: After $k$ layers a node depends on its $k$-hop neighbourhood. On many graphs this grows very quickly, which also makes mini-batching expensive.
+  topic: over-smoothing
+
+- name: Under-reaching
+  text: The model has fewer layers than the distance over which information must travel. More layers, rewiring, virtual nodes or global attention can help.
+  topic: over-squashing
+
+- name: Over-smoothing
+  text: Node representations converge as layers are stacked, so classes stop being separable. Residual connections, normalisation and decoupled propagation are common remedies.
+  topic: over-smoothing
+
+- name: Over-squashing
+  text: Information from a growing neighbourhood is compressed into a fixed-size vector, often through a few bottleneck edges. It is a sensitivity problem and can occur without over-smoothing.
+  equation: \left\|\frac{\partial h_v}{\partial x_u}\right\|\approx 0\ \text{ for distant }u
+  topic: over-squashing
+
+- name: Homophily and heterophily
+  text: Homophily means that connected nodes tend to share labels. Under heterophily they tend to differ, so plain averaging may mix classes, although a consistent pattern of differences can still be learned.
+  equation: h=\frac{\text{same-label edges}}{\text{all edges}}
+  topic: heterophily
+
+- name: 1-WL test and expressiveness
+  text: Colour refinement repeatedly recolours nodes by their neighbours’ colours. Standard message passing cannot separate two graphs that this test cannot separate.
+  topic: expressive-power
+
+- name: Positional and structural encodings
+  text: Positional encodings say where a node is, for example with Laplacian eigenvectors. Structural encodings say what its surroundings look like, for example with random-walk return probabilities.
+  topic: structure-aware-transformers

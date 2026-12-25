@@ -1,0 +1,186 @@
+# Videos, code and assignments on the Courses page. Books and benchmarks are in books-benchmarks.yml.
+# Icons are chosen from the address. To choose one yourself, add icon: video, slides, colab, code, assignment, book or benchmark.
+# section: videos or code, the part of the page where the group appears.
+# note is optional: one short sentence that says what the link is good for.
+
+- group: Full courses
+  section: videos
+  links:
+  - label: CS224W 2021, full playlist
+    url: https://www.youtube.com/playlist?list=PLoROMvodv4rPLKxIpqhjhPgdQy7imNkDn
+    note: Start here. The Stanford course in 60 short videos, in order.
+  - label: CS224W, newer playlist with 2023 lectures
+    url: https://www.youtube.com/playlist?list=PLoROMvodv4rOP-ImU-O1rYRg2RFxomvFp
+    note: Adds eight long lectures from 2023, on recommendation, trustworthy AI, geometric graphs and more.
+  - label: Geometric Deep Learning (AMMI 2022)
+    url: https://www.youtube.com/playlist?list=PLn2-dEmQeTfSLXW8yXP4q_Ii58wFdxb3C
+    note: Twelve lectures and extra seminars by the authors of the book. More mathematical.
+  - label: University of Pennsylvania ESE 5140
+    url: https://gnn.engineering.upenn.edu/lectures/
+    icon: video
+    note: GNNs explained through signal processing. Goes with the Penn labs below.
+  - label: Group Equivariant Deep Learning (Amsterdam, 2022)
+    url: https://www.youtube.com/playlist?list=PL8FnQMH2k7jzPrxqdYufoiYVHim8PyZWd
+    note: 'For molecules and physics: models that respect rotation and translation. Advanced.'
+
+- group: Introductions
+  section: videos
+  links:
+  - label: 'DeepFindr: Understanding GNNs, part 1 of 3'
+    url: https://www.youtube.com/watch?v=fOctJB4kVlM
+    note: 8 minutes. The gentlest start.
+  - label: 'Alex Foo: GNNs from the ground up'
+    url: https://www.youtube.com/watch?v=GXhBEj1ZtE8
+    note: 14 minutes. Builds the idea step by step.
+  - label: 'UvA tutorial 7: GNNs, part 1'
+    url: https://youtu.be/fK7d56Ly9q8
+    note: 19 minutes. GCN and GAT layers, explained with code.
+  - label: 'UvA tutorial 7: GNNs, part 2'
+    url: https://youtu.be/ZCNSUWe4a_Q
+    note: 17 minutes. Node, edge and graph tasks, with code.
+  - label: 'TensorFlow: Intro to GNNs'
+    url: https://www.youtube.com/watch?v=8owQBFAHw7E
+    note: 51 minutes. An overview by Petar Veličković.
+  - label: 'Microsoft Research: Models and Applications'
+    url: https://www.youtube.com/watch?v=zCEYiCxrL_0
+    note: 59 minutes. An introduction with a focus on message passing.
+  - label: 'Zak Jost: Intro to GNNs, theory'
+    url: https://www.youtube.com/playlist?list=PLSgGvve8UweEEhiJO_jTcyWWRTFVOFk9Z
+    note: Seven short videos on message passing, the Laplacian, GCN and GIN.
+
+- group: Lectures and talks by topic
+  section: videos
+  links:
+  - label: 'Veličković: Theoretical Foundations of GNNs'
+    url: https://www.youtube.com/watch?v=uF53xsT7mjc
+    note: Theory. 72 minutes, a Cambridge seminar from 2021.
+  - label: 'Veličković: Graphs and Sets I'
+    url: https://youtu.be/J2bLt3-SSpg
+    note: Permutation symmetry. 61 minutes, lecture 5 of the AMMI course.
+  - label: 'Di Giovanni: Curvature and Over-squashing'
+    url: https://www.youtube.com/watch?v=pJyFg9NF7LQ
+    note: Over-squashing and rewiring. 88 minutes.
+  - label: 'Rampášek: GraphGPS'
+    url: https://www.youtube.com/watch?v=DiLSCReBaTg
+    note: Graph transformers. 104 minutes, by the first author.
+  - label: 'Kumo: Graph Transformers'
+    url: https://www.youtube.com/watch?v=wAYryx3GjLw
+    note: Graph transformers in practice. 72 minutes, from a company that sells graph tools.
+  - label: 'DeepFindr: How to explain GNNs'
+    url: https://www.youtube.com/watch?v=NvDM2j8Jgvk
+    note: Explainability. 15 minutes.
+  - label: 'DeepFindr: Temporal GNNs'
+    url: https://www.youtube.com/watch?v=WEWq93tioC4
+    note: Graphs that change over time. 14 minutes.
+  - label: 'CS224W 2023: GNNs for Recommender Systems'
+    url: https://www.youtube.com/watch?v=OV2VUApLUio
+    note: Recommendation. 79 minutes.
+  - label: 'Veličković: LLMs as Graph Neural Networks'
+    url: https://www.youtube.com/watch?v=J1YCdVogd14
+    note: Language models seen as GNNs. 64 minutes.
+
+- group: Conference recordings
+  section: videos
+  links:
+  - label: Learning on Graphs 2025
+    url: https://www.youtube.com/playlist?list=PL2iNJC54likpWAOaDLT6mHryMfvYDbBt1
+    note: Full days of recent talks. Use it to see what the field works on now.
+  - label: Learning on Graphs 2022, tutorials
+    url: https://www.youtube.com/playlist?list=PL2iNJC54likoqgKwpFnbBik8Im1sZ27Hm
+    note: Seven tutorials, including rewiring, expressive GNNs and scaling.
+
+- group: First steps
+  section: code
+  links:
+  - label: 'PyTorch Geometric: Introduction by Example'
+    url: https://pytorch-geometric.readthedocs.io/en/latest/get_started/introduction.html
+    icon: code
+    note: Start here. How PyG stores a graph, and a first GCN.
+  - label: 'PyTorch Geometric: official notebooks'
+    url: https://pytorch-geometric.readthedocs.io/en/latest/get_started/colabs.html
+    icon: code
+    note: 'One Colab per task: nodes, graphs, scaling, links and explanations.'
+  - label: 'UvA notebook: build GCN and GAT layers yourself'
+    url: https://colab.research.google.com/github/phlippe/uvadlc_notebooks/blob/master/docs/tutorial_notebooks/tutorial7/GNN_overview.ipynb
+    note: Write the layers first, then use PyG. Goes with UvA tutorial 7.
+  - label: 'Labonne: Graph Neural Network Course'
+    url: https://github.com/mlabonne/graph-neural-network-course
+    note: 'Four articles, each with a Colab: basics, GAT, GraphSAGE and GIN.'
+  - label: 'PyTorch Geometric: write your own message passing layer'
+    url: https://pytorch-geometric.readthedocs.io/en/latest/tutorial/create_gnn.html
+    icon: code
+    note: The page to read before you change a model.
+
+- group: Longer courses with code
+  section: code
+  links:
+  - label: 'Bresson: NUS CS5284 Graph Machine Learning, 2025'
+    url: https://github.com/xbresson/CS5284_2025
+    note: Exercise and solution notebooks, from graph basics to GCNs, graph transformers and generation.
+  - label: 'Longa et al.: PyG video and notebook series'
+    url: https://github.com/AntonioLonga/PytorchGeometricTutorial
+    note: Each topic has a video and a notebook. From 2021, so some code may need small changes.
+  - label: 'Zak Jost: Intro to GNNs, hands-on'
+    url: https://www.youtube.com/playlist?list=PLSgGvve8UweEzKOm0IlFftxrOj1tSUV17
+    note: Three tasks as video exercises, each followed by its solution.
+  - label: Penn labs, with solutions
+    url: https://gnn.engineering.upenn.edu/labs/
+    icon: code
+    note: Uses the lab’s own library instead of PyG.
+  - label: CS224W student project tutorials
+    url: https://medium.com/stanford-cs224w
+    icon: code
+    note: Articles with Colabs on many applications. Quality varies.
+
+- group: Code for a special topic
+  section: code
+  links:
+  - label: Geometric GNNs 101
+    url: https://colab.research.google.com/github/chaitjo/geometric-gnn-dojo/blob/main/geometric_gnn_101.ipynb
+    note: Equivariant GNNs for 3D structures, from a Cambridge course.
+  - label: DeepChem tutorials
+    url: https://github.com/deepchem/deepchem/tree/master/examples/tutorials
+    note: Molecules, drug discovery and materials, step by step.
+  - label: 'Gordić: GAT from scratch'
+    url: https://github.com/gordicaleksa/pytorch-GAT
+    note: A readable GAT with many plots of its attention.
+
+- group: Start your own experiments from
+  section: code
+  links:
+  - label: PyTorch Geometric examples
+    url: https://github.com/pyg-team/pytorch_geometric/tree/master/examples
+    note: Short scripts for most well-known models. Start from gcn.py.
+  - label: OGB examples
+    url: https://github.com/snap-stanford/ogb/tree/master/examples
+    note: Baselines with the official splits and evaluators.
+  - label: tunedGNN
+    url: https://github.com/LUOyk1999/tunedGNN
+    note: Well-tuned GCN, GAT and GraphSAGE. Compare your model with these.
+  - label: GraphGPS
+    url: https://github.com/rampasek/GraphGPS
+    note: A framework for mixing encodings, message passing and attention.
+
+- group: Assignments
+  section: code
+  links:
+  - label: 'CS224W homework 1: expressiveness, smoothing, embeddings'
+    url: '{cs224w}/homework/CS224W_Aut2627_HW1.pdf'
+  - label: 'CS224W homework 2: spectral view of GNNs, KG embeddings'
+    url: '{cs224w}/homework/CS224W_Aut2627_HW2.pdf'
+  - label: 'CS224W homework 3: transformers, LightGCN, relational data'
+    url: '{cs224w}/homework/CS224W_Aut2627_HW3.pdf'
+  - label: CS224W Colab 0
+    url: https://colab.research.google.com/drive/1qTbwiSP_NwKs4wPHXMq3hxyef3Ze2PXk
+  - label: CS224W Colab 1
+    url: https://colab.research.google.com/drive/1eYSoXUcfTedojKCTJT7TqBFoqi4bUpUZ
+  - label: CS224W Colab 2
+    url: https://colab.research.google.com/drive/1xgEFfnXzmEaySuJrXdIf4L35ljU6HCnM
+  - label: CS224W Colab 3
+    url: https://colab.research.google.com/drive/1p3PuiwAlhgFWTK2RPbw5j3ppvY1emgIN
+  - label: CS224W Colab 4
+    url: https://colab.research.google.com/drive/1o49Lgy8DAuxSQuVzOjxQk2IznxrspwiH
+  - label: CS224W Colab 5
+    url: https://colab.research.google.com/drive/1V9Vti31LJ4quPhFaAxpKraY8zPIhQ8K2
+  - label: 'NSLab: all assignments, with solutions'
+    url: '{nslab_site}/schedule/'

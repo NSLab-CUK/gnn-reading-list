@@ -1,0 +1,509 @@
+# Stages and topics, in reading order. This file draws the map and the headings of the reading list.
+# needs: the topics to learn first, each with a short reason. These become the lines on the map.
+#   List only direct needs. If A needs B, and B needs C, do not list C under A.
+# uses: optional. Other topics whose ideas appear in this topic's papers, each with a short reason. Dashed lines on the map.
+# A url may start with a shortcut, in quotes: '{cs224w}/...'. Shortcuts are defined in data/site.yml.
+
+- name: Start here
+  when: Week 1
+  goal: Get the vocabulary and one mental picture.
+  papers_file: 1-start-here.yml
+  on_map: true
+  topics:
+  - id: orientation
+    name: Orientation
+    about: What a graph learning problem looks like, and what a GNN layer does.
+    needs: {}
+    materials:
+    - label: 'CS224W slides: introduction'
+      url: '{cs224w}/slides/01-intro.pdf'
+    - label: 'NSLab week 1 slides: graphs and node centrality'
+      url: '{nslab_files}/W1/Slides_1.pdf'
+    - label: 'Video: DeepFindr, Understanding GNNs, part 1'
+      url: https://www.youtube.com/watch?v=fOctJB4kVlM
+    - label: 'Video: Intro to GNNs, TensorFlow ML Tech Talks'
+      url: https://www.youtube.com/watch?v=8owQBFAHw7E
+    - label: 'Notebook: PyG hands-on introduction'
+      url: https://colab.research.google.com/drive/1h3-vJGRVloF5zStxL5I0rSy4ZUPNsjy8
+
+- name: Core models
+  when: Weeks 2–5
+  goal: From node embeddings to message passing.
+  papers_file: 2-core-models.yml
+  on_map: true
+  topics:
+  - id: shallow-models
+    name: Shallow graph models
+    about: One vector per node, learned from walks or proximity. There are no features and no shared encoder, so unseen nodes need retraining.
+    needs:
+      orientation: You need to know what nodes, edges and node-level tasks are.
+    materials:
+    - label: 'CS224W slides: node embeddings'
+      url: '{cs224w}/slides/02-nodeemb.pdf'
+    - label: 'NSLab week 1 slides: embeddings via random walks'
+      url: '{nslab_files}/W1/Slides_1.pdf'
+    - label: 'Video: DeepWalk and node2vec, theory'
+      url: https://www.youtube.com/watch?v=QZQBnl1QbCQ
+    - label: CS224W Colab 1
+      url: https://colab.research.google.com/drive/1eYSoXUcfTedojKCTJT7TqBFoqi4bUpUZ
+  - id: spectral-gnns
+    name: Spectral GNNs
+    about: Convolution defined through the graph Laplacian. GCN is where this view meets message passing.
+    needs:
+      orientation: The Laplacian is built from the adjacency and degree matrices.
+    materials:
+    - label: 'CS224W slides: graph neural networks'
+      url: '{cs224w}/slides/03-GNN1.pdf'
+    - label: 'Video: spectral graph convolution layers'
+      url: https://www.youtube.com/watch?v=Ghw-fp_2HFM
+    - label: 'Notebook: spectral layers in PyG'
+      url: https://colab.research.google.com/github/AntonioLonga/PytorchGeometricTutorial/blob/main/Tutorial4/Tutorial4.ipynb
+  - id: spatial-gnns
+    name: Spatial GNNs
+    about: Each node gathers, combines and updates information from its neighbours. This is the default way to think about GNNs.
+    needs:
+      spectral-gnns: GCN comes from the spectral view, and message passing generalises it.
+    materials:
+    - label: 'CS224W slides: a general perspective on GNNs'
+      url: '{cs224w}/slides/04-GNN2.pdf'
+    - label: 'NSLab week 2 slides: message passing'
+      url: '{nslab_files}/W2/Slides_2.pdf'
+    - label: NSLab week 2 sample notebook
+      url: '{nslab_colab}/W2/SampleCode_2.ipynb'
+    - label: CS224W Colab 2
+      url: https://colab.research.google.com/drive/1xgEFfnXzmEaySuJrXdIf4L35ljU6HCnM
+    - label: 'Video: aggregation functions'
+      url: https://www.youtube.com/watch?v=tGXovxQ7hKU
+  - id: attentive-gnns
+    name: Attentive GNNs
+    about: Neighbours receive learned weights instead of weights fixed by degree.
+    needs:
+      spatial-gnns: Attention replaces the fixed neighbour weights of message passing.
+    materials:
+    - label: 'NSLab week 7 slides: attentive GNNs and pooling'
+      url: '{nslab_files}/W7/Slides_7.pdf'
+    - label: NSLab week 7 sample notebook
+      url: '{nslab_colab}/W7/SampleCode_7.ipynb'
+    - label: 'Video: graph attention networks'
+      url: https://www.youtube.com/watch?v=CwsPoa7z2c8
+    - label: 'Notebook: GAT in PyG'
+      url: https://colab.research.google.com/github/AntonioLonga/PytorchGeometricTutorial/blob/main/Tutorial3/Tutorial3.ipynb
+  - id: graph-autoencoders
+    name: Graph autoencoders
+    about: Learn embeddings without labels by reconstructing edges or features.
+    needs:
+      shallow-models: Both learn embeddings that rebuild the graph without labels.
+      spatial-gnns: The encoder is a GNN.
+    materials:
+    - label: 'NSLab week 11 slides: VGAE and graph diffusion'
+      url: '{nslab_files}/W11/Slides_11.pdf'
+    - label: 'Video: GAE and VGAE'
+      url: https://www.youtube.com/watch?v=qA6U4nIK62E
+    - label: 'Notebook: GAE and VGAE in PyG'
+      url: https://colab.research.google.com/github/AntonioLonga/PytorchGeometricTutorial/blob/main/Tutorial6/Tutorial6.ipynb
+  - id: graph-pooling
+    name: Graph pooling
+    about: How node vectors become one vector for a whole graph.
+    needs:
+      spatial-gnns: Pooling summarises the node vectors that a GNN produces.
+    materials:
+    - label: 'CS224W slides: GNN augmentation and training'
+      url: '{cs224w}/slides/05-GNN3.pdf'
+    - label: 'NSLab week 7 slides: attentive GNNs and pooling'
+      url: '{nslab_files}/W7/Slides_7.pdf'
+    - label: 'Video: DiffPool'
+      url: https://www.youtube.com/watch?v=Uqc3O3-oXxM
+    - label: 'Notebook: PyG graph classification'
+      url: https://colab.research.google.com/drive/1I8a0DfQ3fI7Njc62__mVXUlcAleUclnb
+
+- name: What limits GNNs
+  when: Weeks 6–8
+  goal: Why depth, long range and scale are hard.
+  papers_file: 3-limits.yml
+  on_map: true
+  topics:
+  - id: over-smoothing
+    name: Receptive field and over-smoothing
+    about: A k-layer GNN sees k hops, but repeated averaging makes nodes alike.
+    needs:
+      spatial-gnns: It is what happens when message passing layers are stacked.
+    materials:
+    - label: 'NSLab week 5 slides: training deeper GNNs'
+      url: '{nslab_files}/W5/Slides_5.pdf'
+    - label: NSLab week 5 sample notebook
+      url: '{nslab_colab}/W5/SampleCode_5.ipynb'
+    - label: NSLab assignment 5
+      url: '{nslab_site}/assignments/a05'
+    - label: 'CS224W homework 1: expressiveness, smoothing, embeddings'
+      url: '{cs224w}/homework/CS224W_Aut2627_HW1.pdf'
+  - id: over-squashing
+    name: Over-squashing
+    about: Too many distant messages must pass through too few edges and too small a vector.
+    needs:
+      spatial-gnns: It is about messages that travel far through few edges.
+    uses:
+      over-smoothing: BORF and FoSR treat both problems, because added edges can cause over-smoothing.
+    materials:
+    - label: 'NSLab week 5 slides: over-squashing and under-reaching'
+      url: '{nslab_files}/W5/Slides_5.pdf'
+    - label: NSLab week 5 practice notebook
+      url: '{nslab_colab}/W5/PracticeCode_5.ipynb'
+  - id: heterophily
+    name: Heterophily
+    about: What happens when connected nodes tend to differ.
+    needs:
+      spatial-gnns: Averaging neighbours assumes that they are alike.
+    uses:
+      over-smoothing: Both come from averaging unlike nodes.
+      attentive-gnns: FAGCN lets attention weights be negative.
+    materials:
+    - label: 'NSLab week 6 slides: heterophily and structure learning'
+      url: '{nslab_files}/W6/Slides_6.pdf'
+    - label: NSLab week 6 sample notebook
+      url: '{nslab_colab}/W6/SampleCode_6.ipynb'
+    - label: NSLab assignment 6
+      url: '{nslab_site}/assignments/a06'
+  - id: expressive-power
+    name: 'Expressive power: basics'
+    about: Which graphs a GNN can and cannot tell apart, measured with the 1-WL test.
+    needs:
+      spatial-gnns: The 1-WL limit applies to message passing.
+    uses:
+      shallow-models: The Weisfeiler-Lehman kernel is the origin of the 1-WL test for GNNs.
+      graph-pooling: GIN needs a sum readout to tell whole graphs apart.
+    materials:
+    - label: 'CS224W slides: theory of GNNs'
+      url: '{cs224w}/slides/06-theory.pdf'
+    - label: 'NSLab week 3 slides: expressive power'
+      url: '{nslab_files}/W3/Slides_3.pdf'
+    - label: NSLab week 3 sample notebook
+      url: '{nslab_colab}/W3/SampleCode_3.ipynb'
+    - label: 'CS224W homework 1: expressiveness, smoothing, embeddings'
+      url: '{cs224w}/homework/CS224W_Aut2627_HW1.pdf'
+  - id: scalability
+    name: Sampling and scalability
+    about: Training on graphs that do not fit in one batch.
+    needs:
+      spatial-gnns: Neighbourhoods grow with each layer, so large graphs need sampling.
+    materials:
+    - label: 'NSLab week 4 slides: scalable GNNs'
+      url: '{nslab_files}/W4/Slides_4.pdf'
+    - label: NSLab week 4 sample notebook
+      url: '{nslab_colab}/W4/SampleCode_4.ipynb'
+    - label: 'Notebook: PyG scaling GNNs'
+      url: https://colab.research.google.com/drive/1XAjcjRHrSR_ypCk_feIWFbcBKyT4Lirs
+
+- name: Graph transformers
+  when: Weeks 9–10
+  goal: Global attention, and how to make it graph-aware.
+  papers_file: 4-graph-transformers.yml
+  on_map: true
+  topics:
+  - id: graph-transformers
+    name: Foundations of graph transformers
+    about: Let every node attend to every other node, then give the graph back through encodings.
+    needs:
+      attentive-gnns: GAT attends to neighbours, and a transformer attends to all nodes.
+      over-squashing: Global attention is one answer to long-range bottlenecks.
+    uses:
+      expressive-power: Encodings are needed because plain attention ignores structure.
+    materials:
+    - label: 'CS224W slides: graph transformers'
+      url: '{cs224w}/slides/08-graph-transformer1.pdf'
+    - label: 'NSLab week 10 slides: graph transformers'
+      url: '{nslab_files}/W10/Slides_10.pdf'
+    - label: NSLab week 10 sample notebook
+      url: '{nslab_colab}/W10/SampleCode_10.ipynb'
+    - label: 'CS224W homework 3: transformers, LightGCN, relational data'
+      url: '{cs224w}/homework/CS224W_Aut2627_HW3.pdf'
+  - id: hybrid-transformers
+    name: GNNs with graph transformers
+    about: Combine local message passing with global attention.
+    needs:
+      graph-transformers: These models add message passing to global attention.
+    uses:
+      scalability: HGT samples neighbours to reach web-scale graphs.
+    materials:
+    - label: 'NSLab week 10 slides: graph transformers'
+      url: '{nslab_files}/W10/Slides_10.pdf'
+    - label: NSLab assignment 10
+      url: '{nslab_site}/assignments/a10'
+  - id: structure-aware-transformers
+    name: Structure-aware graph transformers
+    about: Put structure into the attention itself, or into better positional encodings.
+    needs:
+      expressive-power: Encodings are judged by which structures they can tell apart.
+      graph-transformers: These models change how attention and encodings see the graph.
+    uses:
+      shallow-models: GRIT brings random walks back as encodings.
+    materials:
+    - label: 'CS224W slides: powerful graph encoders'
+      url: '{cs224w}/slides/07-theory2.pdf'
+    - label: 'CS224W slides: graph transformers'
+      url: '{cs224w}/slides/08-graph-transformer1.pdf'
+  - id: scalable-transformers
+    name: Sampling strategies for graph transformers
+    about: Avoid quadratic attention with tokens, sampling, sparse patterns or linear kernels.
+    needs:
+      scalability: The same sampling ideas are reused.
+      graph-transformers: The goal is to avoid the quadratic cost of full attention.
+    materials:
+    - label: 'NSLab week 4 slides: scalable GNNs, as background'
+      url: '{nslab_files}/W4/Slides_4.pdf'
+    - label: 'NSLab week 10 slides: graph transformers'
+      url: '{nslab_files}/W10/Slides_10.pdf'
+
+- name: Advanced topics
+  when: Week 11 onward
+  goal: Pick two or three that serve your project.
+  papers_file: 5-advanced-topics.yml
+  on_map: true
+  topics:
+  - id: pre-training
+    name: Pre-training GNNs
+    about: Learn from unlabelled graphs, then fine-tune or prompt.
+    needs:
+      graph-autoencoders: Rebuilding hidden parts of a graph is a common pre-training task.
+    uses:
+      graph-pooling: GraphCL compares whole graphs, so it needs a readout.
+      hybrid-transformers: GPT-GNN pre-trains the HGT model.
+    materials:
+    - label: 'CS224W slides: advanced topics in GNNs'
+      url: '{cs224w}/slides/14-advanced_gnns_PRODIGY_combined.pdf'
+  - id: expressive-gnns
+    name: Expressive GNNs
+    about: Go past 1-WL with substructures, identities, subgraphs or higher-order tensors, and ask what the extra power costs.
+    needs:
+      expressive-power: These models are designed to go past the 1-WL limit.
+    uses:
+      graph-pooling: ESAN pools over many subgraphs.
+      structure-aware-transformers: Structural encodings are another way past 1-WL.
+    materials:
+    - label: 'CS224W slides: powerful graph encoders'
+      url: '{cs224w}/slides/07-theory2.pdf'
+    - label: 'NSLab week 3 slides: higher-order and subgraph GNNs'
+      url: '{nslab_files}/W3/Slides_3.pdf'
+    - label: 'Notebook: expressive GNNs, from the GDL course'
+      url: https://colab.research.google.com/drive/1Z0D10BFMdbsTM7lwPYrrJCe7z4yD48EE
+  - id: explainability
+    name: Explainable GNNs
+    about: Which nodes, edges or features produced this prediction, and is the explanation faithful?
+    needs:
+      spatial-gnns: Explainers ask which messages and features mattered.
+    uses:
+      attentive-gnns: GSAT learns attention that serves as the explanation.
+      graph-pooling: Many explanations are for a whole-graph prediction.
+    materials:
+    - label: 'NSLab week 9 slides: explainability and robustness'
+      url: '{nslab_files}/W9/Slides_9.pdf'
+    - label: NSLab week 9 sample notebook
+      url: '{nslab_colab}/W9/SampleCode_9.ipynb'
+    - label: 'Notebook: PyG explanations with Captum'
+      url: https://colab.research.google.com/drive/1fLJbFPz0yMCQg81DdCP5I8jXw9LoggKO
+  - id: few-shot
+    name: Few-shot learning on graphs
+    about: Classify new node, edge or graph types from a handful of labels.
+    needs:
+      spatial-gnns: A GNN is the encoder that is adapted to new classes.
+    uses:
+      pre-training: PRODIGY and graph prompts start from a pre-trained model.
+    materials:
+    - label: 'CS224W slides: PRODIGY and in-context learning'
+      url: '{cs224w}/slides/14-advanced_gnns_PRODIGY_combined.pdf'
+  - id: robustness
+    name: Robustness and generalisation
+    about: Behaviour under attack, noise and distribution shift.
+    needs:
+      spatial-gnns: Attacks and shifts change the messages that a node receives.
+    uses:
+      heterophily: Attacks often connect unlike nodes, and Pro-GNN removes such edges.
+      expressive-power: One paper studies generalisation and expressive limits together.
+      explainability: DIR looks for the subgraph that causes the label.
+    materials:
+    - label: 'NSLab week 9 slides: generalisability and robustness'
+      url: '{nslab_files}/W9/Slides_9.pdf'
+    - label: NSLab assignment 9
+      url: '{nslab_site}/assignments/a09'
+  - id: knowledge-graphs
+    name: Heterogeneous and knowledge graphs
+    about: Several node and edge types, with relations that carry meaning.
+    needs:
+      shallow-models: TransE and RotatE learn one vector per entity.
+      spatial-gnns: R-GCN is message passing with one weight per relation type.
+    uses:
+      attentive-gnns: HAN attends over node types and metapaths.
+      hybrid-transformers: HGT has separate attention for each node and edge type.
+    materials:
+    - label: 'CS224W slides: heterogeneous graphs'
+      url: '{cs224w}/slides/09-hetero.pdf'
+    - label: 'CS224W slides: knowledge graphs'
+      url: '{cs224w}/slides/10-kg.pdf'
+    - label: 'NSLab week 14 slides: heterogeneous graphs, KGs and GraphRAG'
+      url: '{nslab_files}/W14/Slides_14.pdf'
+    - label: 'CS224W homework 2: spectral view of GNNs, KG embeddings'
+      url: '{cs224w}/homework/CS224W_Aut2627_HW2.pdf'
+  - id: temporal-graphs
+    name: Temporal and spatio-temporal GNNs
+    about: Graphs whose features or edges change over time, as in traffic and weather.
+    needs:
+      spatial-gnns: Most models join a graph layer with a model of time.
+    uses:
+      attentive-gnns: TGN can use attention over recent neighbours.
+    materials:
+    - label: 'NSLab week 12 slides: spatio-temporal GNNs'
+      url: '{nslab_files}/W12/Slides_12.pdf'
+    - label: NSLab week 12 sample notebook
+      url: '{nslab_colab}/W12/SampleCode_12.ipynb'
+    - label: NSLab assignment 12
+      url: '{nslab_site}/assignments/a12'
+  - id: graph-generation
+    name: Graph generation
+    about: Produce new graphs, such as molecules, one step at a time or by diffusion.
+    needs:
+      graph-autoencoders: GraphVAE turns the decoder into a generator.
+    uses:
+      graph-transformers: DiGress uses a graph transformer to remove noise.
+      expressive-power: DiGress adds structural features that message passing misses.
+    materials:
+    - label: 'CS224W slides: deep generative models'
+      url: '{cs224w}/slides/18-deep-generation.pdf'
+    - label: 'NSLab week 11 slides: generative models and diffusion'
+      url: '{nslab_files}/W11/Slides_11.pdf'
+    - label: NSLab week 11 sample notebook
+      url: '{nslab_colab}/W11/SampleCode_11.ipynb'
+    - label: 'Video: graph generation'
+      url: https://www.youtube.com/watch?v=embpBq1gHAE
+  - id: foundation-models
+    name: Graph foundation models and LLMs
+    about: One model across graphs and tasks, and graphs as a source of retrieval for language models.
+    needs:
+      pre-training: One pre-trained model has to serve many graphs and tasks.
+      knowledge-graphs: GraphRAG gives a language model facts from an entity graph.
+    uses:
+      graph-transformers: Many candidate models use a transformer as the backbone.
+      few-shot: New tasks should need only a few examples.
+    materials:
+    - label: 'CS224W slides: foundation models for KGs'
+      url: '{cs224w}/slides/15-KGFoundationModels.pdf'
+    - label: 'CS224W slides: GraphRAG'
+      url: '{cs224w}/slides/GraphRAG.pdf'
+    - label: 'NSLab week 14 slides: GraphRAG'
+      url: '{nslab_files}/W14/Slides_14.pdf'
+
+- name: Applications
+  when: Week 12 onward
+  goal: Choose one and reproduce a result.
+  papers_file: 6-applications.yml
+  on_map: true
+  topics:
+  - id: molecules
+    name: Molecules and biology
+    about: Atoms and bonds, proteins and pockets. Learn 2D property prediction first, then 3D equivariant models.
+    needs:
+      graph-pooling: A molecule is a whole graph, so its atoms must be pooled into one vector.
+    uses:
+      pre-training: GROVER and GearNet pre-train, because lab labels are scarce.
+      graph-transformers: GROVER is a graph transformer, and Graphormer is known for molecular results.
+      graph-generation: DiffDock and TargetDiff use diffusion to place or design ligands.
+      few-shot: CaMol predicts new properties from a few labelled molecules.
+      expressive-gnns: Rings and functional groups are hard to detect with 1-WL models.
+      explainability: Chemists want to know which substructure drives a prediction.
+      knowledge-graphs: Decagon uses a graph of drugs, proteins and side effects.
+    materials:
+    - label: 'NSLab week 13 slides: recommendation and molecules'
+      url: '{nslab_files}/W13/Slides_13.pdf'
+    - label: NSLab week 13 sample notebook
+      url: '{nslab_colab}/W13/SampleCode_13.ipynb'
+    - label: NSLab assignment 13
+      url: '{nslab_site}/assignments/a13'
+  - id: chemical-processes
+    name: Chemistry and chemical processes
+    about: Reactions, mixtures, flowsheets and plant monitoring. Outside reaction prediction this area is young, so the papers are fewer and newer.
+    needs:
+      molecules: Reaction and fuel models start from molecular graphs.
+      temporal-graphs: Plant monitoring works on sensor signals that change over time.
+    uses:
+      pre-training: Measured reactions and mixtures are few, so molecular pre-training helps.
+      graph-transformers: Attention links atoms across the reacting molecules.
+      graph-generation: Flowsheets are generated step by step, like graphs.
+      explainability: Engineers need the cause of a fault, not only an alarm.
+      attentive-gnns: The Granger causality model attends over sensors.
+    materials:
+    - label: 'NSLab week 13 slides: molecular structure learning, as background'
+      url: '{nslab_files}/W13/Slides_13.pdf'
+  - id: physics
+    name: Physics and materials
+    about: Simulation, weather, crystals and interatomic potentials.
+    needs:
+      molecules: Interatomic potentials reuse 3D equivariant models. The simulation papers need only Spatial GNNs.
+    uses:
+      temporal-graphs: Simulators and GraphCast predict one time step after another.
+      pre-training: Potentials are often pre-trained on large datasets, then fine-tuned.
+      graph-transformers: Several strong catalyst models are equivariant transformers.
+      expressive-gnns: MACE uses higher-order messages.
+      over-squashing: GraphCast adds long edges so that information travels far.
+      explainability: Symbolic models turn learned messages into equations.
+    materials:
+    - label: 'NSLab week 12 slides: spatio-temporal GNNs, as background'
+      url: '{nslab_files}/W12/Slides_12.pdf'
+  - id: social-networks
+    name: Social networks
+    about: Influence, social recommendation, rumours and misinformation.
+    needs:
+      heterophily: Homophily, the tendency of similar people to connect, is the central idea.
+    uses:
+      attentive-gnns: DeepInf and GraphRec weigh friends by attention.
+      graph-pooling: Bi-GCN classifies a whole rumour tree.
+      temporal-graphs: Posts and influence spread over time.
+      scalability: Real social networks have millions of users.
+    materials:
+    - label: 'NSLab week 6 slides: homophily and heterophily, as background'
+      url: '{nslab_files}/W6/Slides_6.pdf'
+  - id: fraud-detection
+    name: Fraud detection
+    about: Few positives, camouflaged neighbours and shifting behaviour. Always compare against gradient-boosted trees.
+    needs:
+      heterophily: Fraudsters hide among normal neighbours.
+      knowledge-graphs: Accounts, devices and payments are different node and edge types.
+    uses:
+      temporal-graphs: Elliptic is split by time, and fraud changes over time.
+      robustness: Fraudsters adapt on purpose, like attackers.
+      explainability: Investigators must justify each decision.
+      attentive-gnns: GEM weighs account and device types by attention.
+    materials:
+    - label: 'NSLab week 6 slides: heterophily, as background'
+      url: '{nslab_files}/W6/Slides_6.pdf'
+  - id: recommendation
+    name: Recommendation
+    about: Users and items as a bipartite graph.
+    needs:
+      scalability: PinSage samples neighbours to reach millions of items.
+    uses:
+      shallow-models: LightGCN learns one vector per user and item, like an embedding model.
+      pre-training: Contrastive learning helps when users have few interactions.
+      knowledge-graphs: Item attributes and relations can join the user–item graph.
+      temporal-graphs: Interests change from session to session.
+    materials:
+    - label: 'CS224W slides: GNNs for recommender systems'
+      url: '{cs224w}/slides/11-recsys.pdf'
+    - label: 'NSLab week 13 slides: LightGCN and PinSage'
+      url: '{nslab_files}/W13/Slides_13.pdf'
+    - label: 'CS224W homework 3: transformers, LightGCN, relational data'
+      url: '{cs224w}/homework/CS224W_Aut2627_HW3.pdf'
+    - label: 'Notebook: PyG link prediction on MovieLens'
+      url: https://colab.research.google.com/drive/1xpzn1Nvai1ygd_P5Yambc_oe4VBPK_ZT
+
+- name: Discussion papers
+  when: Alongside
+  goal: Papers that test or question the field’s claims. Read each one after the topic it criticises.
+  papers_file: 7-discussion.yml
+  on_map: false
+  topics:
+  - id: discussion
+    name: Critiques, benchmarks and positions
+    about: What to read before you trust a leaderboard, or publish on one.
+    needs: {}
+    materials:
+    - label: 'Open Graph Benchmark: datasets and leaderboards'
+      url: https://ogb.stanford.edu/
+      icon: benchmark

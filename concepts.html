@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concepts | GNN Reading List</title>
+  <meta name="description" content="Basic concepts of graph neural networks: receptive field, over-smoothing, over-squashing and graph properties with equations.">
+  <link rel="icon" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/concepts.js"></script>
+</head>
+<body>
+  <!-- The menu, logo and footer come from data/site.yml. -->
+  <header id="site-header"></header>
+
+  <main>
+    <section class="wrap">
+      <h1>Depth causes three different problems</h1>
+      <p>Two tight groups of nodes are joined by a thin path. Add layers and watch the target node: at first the source node is out of its reach, then almost nothing from the source gets through, and finally the target looks like everyone else.</p>
+
+      <div class="demo">
+        <svg id="demo-graph" viewBox="0 0 640 300" role="img" aria-label="Two groups of nodes joined by a path. Colours show node features after the chosen number of layers."></svg>
+        <div>
+          <label for="demo-layers">Layers: <span id="demo-count"></span></label>
+          <input id="demo-layers" type="range" min="0" max="60" value="5">
+          <dl class="readings">
+            <dt id="demo-reach"></dt>
+            <dd><b>Receptive field.</b> Nodes that can influence the target node. If the answer lies outside, the model is under-reaching.</dd>
+            <dt id="demo-influence"></dt>
+            <dd><b>Over-squashing.</b> How likely it is that the source node’s information is lost on the way to the target node. The thin path causes this, and extra layers do not remove it. “Not yet” means the source is still out of range.</dd>
+            <dt id="demo-spread"></dt>
+            <dd><b>Over-smoothing.</b> How likely it is that nodes look so similar that they cannot be told apart.</dd>
+          </dl>
+          <p id="demo-message" class="hint" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="hint">Toy model: 12 nodes, one made-up feature each, repeated mean aggregation with self-loops and no learned weights. The levels are rough and for this example only.</p>
+    </section>
+
+    <section class="tint">
+      <div class="wrap">
+        <h2>The vocabulary you need</h2>
+        <div id="vocabulary" class="cards"></div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>Graph properties that decide how a GNN behaves</h2>
+      <div class="example">
+        <svg viewBox="0 0 230 116" role="img" aria-label="Example graph: nodes 1, 2 and 3 form a triangle, and node 4 is attached to node 3">
+          <path d="M28 22V94L108 58ZM108 58H202"></path>
+          <circle cx="28" cy="22" r="17"></circle><text x="28" y="28">1</text>
+          <circle cx="28" cy="94" r="17"></circle><text x="28" y="100">2</text>
+          <circle cx="108" cy="58" r="17"></circle><text x="108" y="64">3</text>
+          <circle cx="202" cy="58" r="17"></circle><text x="202" y="64">4</text>
+        </svg>
+        <p id="properties-note">The equations are for an undirected graph with $n$ nodes, $m$ edges, adjacency matrix $A$ and degree matrix $D$. The example column uses this graph, with $n=4$ and $m=4$.</p>
+      </div>
+      <table class="properties">
+        <thead><tr><th>Property</th><th>Equation</th><th>Example</th><th>Why it matters for a GNN</th></tr></thead>
+        <tbody id="properties"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <noscript>This site needs JavaScript to show its content.</noscript>
+</body>
+</html>

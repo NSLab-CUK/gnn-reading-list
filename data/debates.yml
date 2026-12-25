@@ -1,0 +1,77 @@
+# Debates for a reading group. for and against: paper ids from data/papers/.
+
+- question: Do graph transformers beat message passing?
+  for:
+  - graphgps
+  - nagphormer
+  against:
+  - classic-gnns-are-strong-baselines
+  - where-did-the-gap-go
+  discuss: How much of the reported gap comes from tuning, and where does global attention still help?
+
+- question: Is over-smoothing why deep GNNs fail?
+  for:
+  - gnns-exponentially-lose-expressive-power
+  - gcnii
+  against:
+  - oversmoothing-oversquashing-heterophily-long-range-and-more
+  discuss: If residual connections fix the accuracy drop, was the cause smoothing or optimisation?
+
+- question: Does heterophily break standard GNNs?
+  for:
+  - h2gcn
+  - geom-gcn
+  against:
+  - is-homophily-a-necessity-for-gnns
+  - a-critical-look-at-gnn-evaluation-under-heterophily
+  discuss: Which conclusions survive once duplicated nodes are removed from the datasets?
+
+- question: Is more expressive power worth it?
+  for:
+  - ppgn
+  - esan
+  against:
+  - a-fair-comparison-of-gnns-for-graph-classification
+  - future-directions-in-the-theory-of-graph-ml
+  discuss: Find a real task where 1-WL is the bottleneck, not data or optimisation.
+
+- question: Does pre-training help on molecules?
+  for:
+  - strategies-for-pre-training-gnns
+  - grover
+  against:
+  - does-gnn-pretraining-help-molecular-representation
+  discuss: What changes when the split, the features and the tuning budget are matched?
+
+- question: Do we need learned pooling?
+  for:
+  - diffpool
+  - sagpool
+  against:
+  - rethinking-pooling-in-gnns
+  discuss: Why might random clusters work as well as learned ones?
+
+- question: Do we need a GNN at all?
+  for:
+  - gcn
+  - bwgnn
+  against:
+  - correct-and-smooth
+  - gnns-use-graphs-when-they-shouldn-t
+  - gadbench
+  discuss: Which simple baseline must every graph paper in your area report?
+
+- question: Are graph defences really robust?
+  for:
+  - pro-gnn
+  against:
+  - are-defenses-for-gnns-robust
+  discuss: What should an adaptive attack know about the defence?
+
+- question: Are graph foundation models here yet?
+  for:
+  - position-graph-foundation-models-are-already-here
+  - one-for-all
+  against:
+  - graph-learning-will-lose-relevance-due-to-poor-benchmarks
+  discuss: What would a shared vocabulary be for molecules and social networks together?

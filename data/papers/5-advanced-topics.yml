@@ -1,0 +1,835 @@
+# Papers for the stage "Advanced topics". Copy a block to add a paper; the README explains each field.
+# priority: essential, recommended or optional. topic: an id from data/topics.yml.
+
+- id: strategies-for-pre-training-gnns
+  topic: pre-training
+  priority: essential
+  name: Strategies for Pre-training GNNs
+  title: Strategies for Pre-training Graph Neural Networks
+  authors: Hu et al.
+  venue: ICLR 2020
+  link: https://arxiv.org/abs/1905.12265
+  note: Combines node- and graph-level pre-training, and shows that naive pre-training can cause negative transfer.
+  support:
+  - label: 'Video: Stanford Online (20 min)'
+    url: https://www.youtube.com/watch?v=JDW82csukhE
+  - label: 'Video: louisbetsch (130 min)'
+    url: https://www.youtube.com/watch?v=fOn_df7JSqI
+  - label: 'Code: official'
+    url: https://github.com/snap-stanford/pretrain-gnns
+
+- id: graphcl
+  topic: pre-training
+  priority: essential
+  name: GraphCL
+  title: Graph Contrastive Learning with Augmentations
+  authors: You et al.
+  venue: NeurIPS 2020
+  link: https://arxiv.org/abs/2010.13902
+  note: Contrastive pre-training with four types of graph augmentation.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/Shen-Lab/GraphCL
+  - label: 'Notebook: GraphCL in DIG'
+    url: https://github.com/divelab/DIG/blob/dig-stable/examples/sslgraph/example_graphcl.ipynb
+
+- id: deep-graph-infomax
+  topic: pre-training
+  priority: recommended
+  name: Deep Graph Infomax
+  title: Deep Graph Infomax
+  authors: Veličković et al.
+  venue: ICLR 2019
+  link: https://arxiv.org/abs/1809.10341
+  note: Contrasts node representations with a graph summary; the start of contrastive learning on graphs.
+  support:
+  - label: 'Video: nPlan (58 min)'
+    url: https://www.youtube.com/watch?v=Ll4XRMcqD8w
+  - label: 'Code: official'
+    url: https://github.com/PetarV-/DGI
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/infomax_transductive.py
+
+- id: gcc
+  topic: pre-training
+  priority: recommended
+  name: GCC
+  title: 'GCC: Graph Contrastive Coding for Graph Neural Network Pre-Training'
+  authors: Qiu et al.
+  venue: KDD 2020
+  link: https://arxiv.org/abs/2006.09963
+  note: Learns structural patterns that transfer across networks through subgraph discrimination.
+  support:
+  - label: 'Video: BIMSA (41 min)'
+    url: https://www.youtube.com/watch?v=-RDbdAjbR8M
+  - label: 'Code: official'
+    url: https://github.com/THUDM/GCC
+
+- id: gpt-gnn
+  topic: pre-training
+  priority: recommended
+  name: GPT-GNN
+  title: 'GPT-GNN: Generative Pre-Training of Graph Neural Networks'
+  authors: Hu et al.
+  venue: KDD 2020
+  link: https://arxiv.org/abs/2006.15437
+  note: Pre-trains by generating masked attributes and edges.
+  support:
+  - label: 'Video: Yousuf Abdullah Harun (10 min)'
+    url: https://www.youtube.com/watch?v=Lgiqc3ieCHU
+  - label: 'Code: official'
+    url: https://github.com/acbull/GPT-GNN
+
+- id: graphprompt
+  topic: pre-training
+  priority: recommended
+  name: GraphPrompt
+  title: 'GraphPrompt: Unifying Pre-Training and Downstream Tasks for Graph Neural Networks'
+  authors: Liu et al.
+  venue: WWW 2023
+  link: https://arxiv.org/abs/2302.08043
+  note: Unifies pre-training and downstream tasks through a learnable prompt.
+  support:
+  - label: 'Video: Xingtong Yu (3 min)'
+    url: https://www.youtube.com/watch?v=VABJJT4BUYM
+  - label: 'Code: official'
+    url: https://github.com/Starlien95/GraphPrompt
+
+- id: s-cgib
+  topic: pre-training
+  priority: recommended
+  name: S-CGIB
+  title: Pre-Training Graph Neural Networks on Molecules by Using Subgraph-Conditioned Graph Information Bottleneck
+  authors: Hoang and Lee
+  venue: AAAI 2025
+  link: https://arxiv.org/abs/2412.15589
+  note: Pre-trains on molecules by compressing each graph to a core subgraph, and finds functional-group-like subgraphs without prior labels.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/NSLab-CUK/S-CGIB
+
+- id: bgrl
+  topic: pre-training
+  priority: optional
+  name: BGRL
+  title: Large-Scale Representation Learning on Graphs via Bootstrapping
+  authors: Thakoor et al.
+  venue: ICLR 2022
+  link: https://arxiv.org/abs/2102.06514
+  note: Self-supervised learning without negative samples, which scales to very large graphs.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/nerdslab/bgrl
+  - label: 'Code: DGL example'
+    url: https://github.com/dmlc/dgl/tree/master/examples/pytorch/bgrl
+
+- id: all-in-one
+  topic: pre-training
+  priority: optional
+  name: All in One (multi-task prompting)
+  title: 'All in One: Multi-task Prompting for Graph Neural Networks'
+  authors: Sun et al.
+  venue: KDD 2023
+  link: https://arxiv.org/abs/2307.01504
+  note: Reformulates node, edge and graph tasks as graph-level prompting. KDD best research paper.
+  support:
+  - label: 'Video: Association for Computing Machinery (ACM) (2 min)'
+    url: https://www.youtube.com/watch?v=MFL0ynk1BKs
+  - label: 'Code: official'
+    url: https://github.com/sheldonresearch/ProG
+
+- id: can-gnns-count-substructures
+  topic: expressive-gnns
+  priority: recommended
+  name: Can GNNs Count Substructures?
+  title: Can Graph Neural Networks Count Substructures?
+  authors: Chen et al.
+  venue: NeurIPS 2020
+  link: https://arxiv.org/abs/2002.04025
+  note: Measures expressiveness by counting patterns such as triangles instead of separating graphs.
+  support:
+  - label: 'Video: Farshad Noravesh (11 min)'
+    url: https://www.youtube.com/watch?v=8DXRN0XgCcU
+  - label: 'Code: official'
+    url: https://github.com/leichen2018/GNN-Substructure-Counting
+
+- id: gsn
+  topic: expressive-gnns
+  priority: recommended
+  name: GSN
+  title: Improving Graph Neural Network Expressivity via Subgraph Isomorphism Counting
+  authors: Bouritsas et al.
+  venue: IEEE TPAMI 2023
+  link: https://arxiv.org/abs/2006.09252
+  note: Adds subgraph counts to messages as structural features.
+  support:
+  - label: 'Video: Giorgos Bouritsas (8 min)'
+    url: https://www.youtube.com/watch?v=3dfSeOy3BJw
+  - label: 'Code: official'
+    url: https://github.com/gbouritsas/GSN
+
+- id: id-gnn
+  topic: expressive-gnns
+  priority: recommended
+  name: ID-GNN
+  title: Identity-aware Graph Neural Networks
+  authors: You et al.
+  venue: AAAI 2021
+  link: https://arxiv.org/abs/2101.10320
+  note: Marks the centre node during message passing, which breaks 1-WL symmetry cheaply.
+  support:
+  - label: 'Video: Stanford Online (20 min)'
+    url: https://www.youtube.com/watch?v=SJqWQGh__N8
+  - label: 'Code: official'
+    url: https://github.com/snap-stanford/GraphGym
+
+- id: esan
+  topic: expressive-gnns
+  priority: recommended
+  name: ESAN
+  title: Equivariant Subgraph Aggregation Networks
+  authors: Bevilacqua et al.
+  venue: ICLR 2022
+  link: https://arxiv.org/abs/2110.02910
+  note: Represents a graph as a bag of subgraphs processed equivariantly.
+  support:
+  - label: 'Video: Hannes Stärk (103 min)'
+    url: https://www.youtube.com/watch?v=kmmv14tZ3f4
+  - label: 'Video: WelcomeAIOverlords (70 min)'
+    url: https://www.youtube.com/watch?v=VYZog7kbXks
+  - label: 'Code: official'
+    url: https://github.com/beabevi/ESAN
+
+- id: ppgn
+  topic: expressive-gnns
+  priority: optional
+  name: PPGN (Provably Powerful Graph Networks)
+  title: Provably Powerful Graph Networks
+  authors: Maron et al.
+  venue: NeurIPS 2019
+  link: https://arxiv.org/abs/1905.11136
+  note: Reaches 3-WL power through matrix multiplication on second-order tensors.
+  support:
+  - label: 'Code: official (PyTorch)'
+    url: https://github.com/hadarser/ProvablyPowerfulGraphNetworks_torch
+
+- id: rethinking-expressive-power-via-biconnectivity
+  topic: expressive-gnns
+  priority: optional
+  name: Rethinking Expressive Power via Biconnectivity
+  title: Rethinking the Expressive Power of GNNs via Graph Biconnectivity
+  authors: Zhang et al.
+  venue: ICLR 2023
+  link: https://arxiv.org/abs/2301.09505
+  note: Uses cut vertices and cut edges as an interpretable measure of expressiveness. ICLR outstanding paper.
+  support:
+  - label: 'Video: nPlan (47 min)'
+    url: https://www.youtube.com/watch?v=nFYLCTzBjXY
+  - label: 'Code: official'
+    url: https://github.com/lsj2408/Graphormer-GD
+
+- id: beyond-weisfeiler-lehman
+  topic: expressive-gnns
+  priority: optional
+  name: Beyond Weisfeiler-Lehman (homomorphism expressivity)
+  title: 'Beyond Weisfeiler-Lehman: A Quantitative Framework for GNN Expressiveness'
+  authors: Zhang et al.
+  venue: ICLR 2024
+  link: https://arxiv.org/abs/2401.08514
+  note: Gives a quantitative measure of expressiveness through homomorphism counts.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/subgraph23/homomorphism-expressivity
+
+- id: gnnexplainer
+  topic: explainability
+  priority: essential
+  name: GNNExplainer
+  title: 'GNNExplainer: Generating Explanations for Graph Neural Networks'
+  authors: Ying et al.
+  venue: NeurIPS 2019
+  link: https://arxiv.org/abs/1903.03894
+  note: Finds the subgraph and features that matter most for one prediction.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/RexYing/gnn-model-explainer
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/explain/gnn_explainer.py
+  - label: 'Notebook: GNNExplainer in DIG'
+    url: https://github.com/divelab/DIG/blob/dig-stable/examples/xgraph/gnnexplainer.ipynb
+
+- id: explainability-in-gnns-a-taxonomic-survey
+  topic: explainability
+  priority: essential
+  name: 'Explainability in GNNs: A Taxonomic Survey'
+  title: 'Explainability in Graph Neural Networks: A Taxonomic Survey'
+  authors: Yuan et al.
+  venue: IEEE TPAMI 2023
+  link: https://arxiv.org/abs/2012.15445
+  note: Organises methods, datasets and metrics in one framework.
+  support:
+  - label: 'Code: DIG library, by the authors'
+    url: https://github.com/divelab/DIG
+  - label: 'Notebook: explaining GNNs with DIG'
+    url: https://github.com/divelab/DIG/blob/dig-stable/tutorials/KDD2022/xgraph_code_tutorial.ipynb
+
+- id: pgexplainer
+  topic: explainability
+  priority: recommended
+  name: PGExplainer
+  title: Parameterized Explainer for Graph Neural Network
+  authors: Luo et al.
+  venue: NeurIPS 2020
+  link: https://arxiv.org/abs/2011.04573
+  note: Trains a shared explainer, so new instances need no separate optimisation.
+  support:
+  - label: 'Video: triboTECH (18 min)'
+    url: https://www.youtube.com/watch?v=GBN8ZwwtAdM
+  - label: 'Code: official'
+    url: https://github.com/flyingdoog/PGExplainer
+  - label: 'Code: PyTorch replication with notebooks'
+    url: https://github.com/LarsHoldijk/RE-ParameterizedExplainerForGraphNeuralNetworks
+  - label: 'Notebook: PGExplainer in DIG'
+    url: https://github.com/divelab/DIG/blob/dig-stable/examples/xgraph/pgexplainer.ipynb
+
+- id: subgraphx
+  topic: explainability
+  priority: recommended
+  name: SubgraphX
+  title: On Explainability of Graph Neural Networks via Subgraph Explorations
+  authors: Yuan et al.
+  venue: ICML 2021
+  link: https://arxiv.org/abs/2102.05152
+  note: Searches for connected explanatory subgraphs with Monte Carlo tree search and Shapley values.
+  support:
+  - label: 'Code: official, in DIG'
+    url: https://github.com/divelab/DIG/blob/dig-stable/dig/xgraph/method/subgraphx.py
+  - label: 'Notebook: SubgraphX in DIG'
+    url: https://github.com/divelab/DIG/blob/dig-stable/examples/xgraph/subgraphx.ipynb
+
+- id: xgnn
+  topic: explainability
+  priority: recommended
+  name: XGNN
+  title: 'XGNN: Towards Model-Level Explanations of Graph Neural Networks'
+  authors: Yuan et al.
+  venue: KDD 2020
+  link: https://arxiv.org/abs/2006.02587
+  note: Explains a whole model by generating graph patterns that maximise a prediction.
+  support:
+  - label: 'Code: official, in DIG'
+    url: https://github.com/divelab/DIG/tree/main/dig/xgraph/XGNN
+
+- id: gsat
+  topic: explainability
+  priority: recommended
+  name: GSAT
+  title: Interpretable and Generalizable Graph Learning via Stochastic Attention Mechanism
+  authors: Miao et al.
+  venue: ICML 2022
+  link: https://arxiv.org/abs/2201.12987
+  note: Builds interpretability into training with stochastic attention.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/Graph-COM/GSAT
+  - label: 'Notebook: example, by the authors'
+    url: https://colab.research.google.com/drive/1t0_4BxEJ0XncyYvn_VyEQhxwNMvtSUNx
+
+- id: explaining-the-explainers-in-gnns
+  topic: explainability
+  priority: recommended
+  name: Explaining the Explainers in GNNs
+  title: 'Explaining the Explainers in Graph Neural Networks: a Comparative Study'
+  authors: Longa et al.
+  venue: ACM Comput. Surv. 2025
+  link: https://arxiv.org/abs/2210.15304
+  note: Compares explainers systematically and helps in choosing one for a given task.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/AntonioLonga/Explaining-the-Explainers-in-Graph-Neural-Networks
+
+- id: few-shot-learning-on-graphs
+  topic: few-shot
+  priority: essential
+  name: Few-Shot Learning on Graphs
+  title: Few-Shot Learning on Graphs
+  authors: Zhang et al.
+  venue: IJCAI 2022
+  link: https://arxiv.org/abs/2203.09308
+  note: Survey that separates node-, edge- and graph-level few-shot problems. Start here.
+  support:
+  - label: 'Code: list of papers and code, by the authors'
+    url: https://github.com/kaize0409/awesome-few-shot-gnn
+
+- id: meta-gnn
+  topic: few-shot
+  priority: essential
+  name: Meta-GNN
+  title: 'Meta-GNN: On Few-shot Node Classification in Graph Meta-learning'
+  authors: Zhou et al.
+  venue: CIKM 2019
+  link: https://arxiv.org/abs/1905.09718
+  note: Applies MAML-style meta-learning to few-shot node classification.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/ChengtaiCao/Meta-GNN
+
+- id: few-shot-learning-with-graph-neural-networks
+  topic: few-shot
+  priority: recommended
+  name: Few-Shot Learning with Graph Neural Networks
+  title: Few-Shot Learning with Graph Neural Networks
+  authors: Garcia and Bruna
+  venue: ICLR 2018
+  link: https://arxiv.org/abs/1711.04043
+  note: Uses a GNN over support and query images; shows graphs as a tool for few-shot learning.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/vgsatorras/few-shot-gnn
+
+- id: graph-prototypical-networks
+  topic: few-shot
+  priority: recommended
+  name: Graph Prototypical Networks
+  title: Graph Prototypical Networks for Few-shot Learning on Attributed Networks
+  authors: Ding et al.
+  venue: CIKM 2020
+  link: https://arxiv.org/abs/2006.12739
+  note: Builds class prototypes weighted by estimated node importance.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/kaize0409/GPN_Graph-Few-shot
+
+- id: g-meta
+  topic: few-shot
+  priority: recommended
+  name: G-Meta
+  title: Graph Meta Learning via Local Subgraphs
+  authors: Huang and Zitnik
+  venue: NeurIPS 2020
+  link: https://arxiv.org/abs/2006.07889
+  note: Meta-learns on local subgraphs, with theory for why they suffice.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/mims-harvard/G-Meta
+
+- id: camol
+  topic: few-shot
+  priority: recommended
+  name: CaMol
+  title: Context-Aware Graph Causality Inference for Few-Shot Molecular Property Prediction
+  authors: Hoang et al.
+  venue: IEEE TCBBIO 2026
+  link: https://ieeexplore.ieee.org/document/11780593/
+  note: Uses causal inference and a graph of functional groups, molecules and properties to predict new properties from few labelled molecules.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/NSLab-CUK/CaMol
+
+- id: tent
+  topic: few-shot
+  priority: optional
+  name: TENT
+  title: Task-Adaptive Few-shot Node Classification
+  authors: Wang et al.
+  venue: KDD 2022
+  link: https://arxiv.org/abs/2206.11972
+  note: Adapts at node, class and task level to reduce variance between meta-tasks.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/SongW-SW/TENT
+
+- id: prodigy
+  topic: few-shot
+  priority: optional
+  name: PRODIGY
+  title: 'PRODIGY: Enabling In-context Learning Over Graphs'
+  authors: Huang et al.
+  venue: NeurIPS 2023
+  link: https://arxiv.org/abs/2305.12600
+  note: In-context learning over graphs with a prompt graph, without fine-tuning.
+  support:
+  - label: 'Video: Discover AI (58 min)'
+    url: https://www.youtube.com/watch?v=z9KzenvmwQ8
+  - label: 'Code: official'
+    url: https://github.com/snap-stanford/prodigy
+
+- id: nettack
+  topic: robustness
+  priority: essential
+  name: Nettack
+  title: Adversarial Attacks on Neural Networks for Graph Data
+  authors: Zügner et al.
+  venue: KDD 2018
+  link: https://arxiv.org/abs/1805.07984
+  note: First study of adversarial attacks on GNNs for node classification. KDD best paper.
+  support:
+  - label: 'Video: KDD2018 video (3 min)'
+    url: https://www.youtube.com/watch?v=9edSZzTg3co
+  - label: 'Code: official'
+    url: https://github.com/danielzuegner/nettack
+  - label: 'Notebook: demo, by the authors'
+    url: https://github.com/danielzuegner/nettack/blob/master/demo.ipynb
+
+- id: metattack
+  topic: robustness
+  priority: recommended
+  name: Metattack
+  title: Adversarial Attacks on Graph Neural Networks via Meta Learning
+  authors: Zügner and Günnemann
+  venue: ICLR 2019
+  link: https://arxiv.org/abs/1902.08412
+  note: Poisons the training graph by treating its structure as a hyperparameter.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/danielzuegner/gnn-meta-attack
+  - label: 'Notebook: demo, by the authors'
+    url: https://github.com/danielzuegner/gnn-meta-attack/blob/master/demo.ipynb
+
+- id: pro-gnn
+  topic: robustness
+  priority: recommended
+  name: Pro-GNN
+  title: Graph Structure Learning for Robust Graph Neural Networks
+  authors: Jin et al.
+  venue: KDD 2020
+  link: https://arxiv.org/abs/2005.10203
+  note: Jointly learns a cleaned graph and a robust GNN.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/ChandlerBang/Pro-GNN
+
+- id: generalization-and-representational-limits-of-gnns
+  topic: robustness
+  priority: recommended
+  name: Generalization and Representational Limits of GNNs
+  title: Generalization and Representational Limits of Graph Neural Networks
+  authors: Garg et al.
+  venue: ICML 2020
+  link: https://arxiv.org/abs/2002.06157
+  note: Gives data-dependent generalisation bounds and impossibility results.
+  support:
+  - label: 'Video: Finnish Center for Artificial Intelligence FCAI (54 min)'
+    url: https://www.youtube.com/watch?v=Ltu3vgCdbwg
+
+- id: good
+  topic: robustness
+  priority: recommended
+  name: GOOD
+  title: 'GOOD: A Graph Out-of-Distribution Benchmark'
+  authors: Gui et al.
+  venue: NeurIPS 2022
+  link: https://arxiv.org/abs/2206.08452
+  note: Benchmark that separates covariate shift from concept shift on graphs.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/divelab/GOOD
+
+- id: dir
+  topic: robustness
+  priority: optional
+  name: DIR (Discovering Invariant Rationales)
+  title: Discovering Invariant Rationales for Graph Neural Networks
+  authors: Wu et al.
+  venue: ICLR 2022
+  link: https://arxiv.org/abs/2201.12872
+  note: Finds causal subgraphs that stay stable across environments.
+  support:
+  - label: 'Video: DEFirst Reading Group - MILA x Vector (47 min)'
+    url: https://www.youtube.com/watch?v=9d0eXaO_kOw
+  - label: 'Code: official'
+    url: https://github.com/Wuyxin/DIR-GNN
+
+- id: a-comprehensive-survey-on-trustworthy-gnns
+  topic: robustness
+  priority: optional
+  name: A Comprehensive Survey on Trustworthy GNNs
+  title: 'A Comprehensive Survey on Trustworthy Graph Neural Networks: Privacy, Robustness, Fairness, and Explainability'
+  authors: Dai et al.
+  venue: Mach. Intell. Res. 2024
+  link: https://arxiv.org/abs/2204.08570
+  note: Covers privacy, robustness, fairness and explainability in one place.
+
+- id: r-gcn
+  topic: knowledge-graphs
+  priority: essential
+  name: R-GCN
+  title: Modeling Relational Data with Graph Convolutional Networks
+  authors: Schlichtkrull et al.
+  venue: ESWC 2018
+  link: https://arxiv.org/abs/1703.06103
+  note: Extends GCN to typed edges, for entity classification and link prediction.
+  support:
+  - label: 'Video: TechViz (12 min)'
+    url: https://www.youtube.com/watch?v=Ys6VdaRguYU
+  - label: 'Code: official'
+    url: https://github.com/tkipf/relational-gcn
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/rgcn_link_pred.py
+  - label: 'Code: PyTorch reproduction'
+    url: https://github.com/thiviyanT/torch-rgcn
+
+- id: transe
+  topic: knowledge-graphs
+  priority: recommended
+  name: TransE
+  title: Translating Embeddings for Modeling Multi-relational Data
+  authors: Bordes et al.
+  venue: NeurIPS 2013
+  link: https://papers.nips.cc/paper/2013/hash/1cecc7a77928ca8133fa24680a88d2f9-Abstract.html
+  note: Models a relation as a translation between entity embeddings.
+  support:
+  - label: 'Video: Ryan Ong (9 min)'
+    url: https://www.youtube.com/watch?v=Ka8d58M4RzQ
+  - label: 'Code: OpenKE library'
+    url: https://github.com/thunlp/OpenKE
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/kge_fb15k_237.py
+
+- id: rotate
+  topic: knowledge-graphs
+  priority: recommended
+  name: RotatE
+  title: 'RotatE: Knowledge Graph Embedding by Relational Rotation in Complex Space'
+  authors: Sun et al.
+  venue: ICLR 2019
+  link: https://arxiv.org/abs/1902.10197
+  note: Models a relation as a rotation in complex space, covering symmetry and composition.
+  support:
+  - label: 'Video: RITEC AI Tech (8 min)'
+    url: https://www.youtube.com/watch?v=3gw92JDJbpY
+  - label: 'Code: official'
+    url: https://github.com/DeepGraphLearning/KnowledgeGraphEmbedding
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/kge_fb15k_237.py
+
+- id: relational-deep-learning
+  topic: knowledge-graphs
+  priority: recommended
+  name: Relational Deep Learning
+  title: 'Relational Deep Learning: Graph Representation Learning on Relational Databases'
+  authors: Fey et al.
+  venue: ICML 2024 (position)
+  link: https://arxiv.org/abs/2312.04615
+  note: Treats a relational database as a temporal heterogeneous graph.
+  support:
+  - label: 'Video: Databricks (43 min)'
+    url: https://www.youtube.com/watch?v=SLpWZgqsYfM
+  - label: 'Code: official (RelBench)'
+    url: https://github.com/stanford-star/relbench
+  - label: 'Notebook: training a GNN on RelBench'
+    url: https://colab.research.google.com/github/stanford-star/relbench/blob/main/tutorials/gnn.ipynb
+
+- id: ultra
+  topic: knowledge-graphs
+  priority: optional
+  name: ULTRA
+  title: Towards Foundation Models for Knowledge Graph Reasoning
+  authors: Galkin et al.
+  venue: ICLR 2024
+  link: https://arxiv.org/abs/2310.04562
+  note: A knowledge-graph model that transfers to unseen graphs and relations.
+  support:
+  - label: 'Video: Hannes Stärk (84 min)'
+    url: https://www.youtube.com/watch?v=ldu4U1Idy-0
+  - label: 'Code: official'
+    url: https://github.com/DeepGraphLearning/ULTRA
+
+- id: dcrnn
+  topic: temporal-graphs
+  priority: essential
+  name: DCRNN
+  title: 'Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting'
+  authors: Li et al.
+  venue: ICLR 2018
+  link: https://arxiv.org/abs/1707.01926
+  note: Combines diffusion convolution with a recurrent network for traffic forecasting.
+  support:
+  - label: 'Video: wang (15 min)'
+    url: https://www.youtube.com/watch?v=lN8HrGFK3l0
+  - label: 'Code: official'
+    url: https://github.com/liyaguang/DCRNN
+  - label: 'Code: PyTorch version'
+    url: https://github.com/chnsh/DCRNN_PyTorch
+
+- id: stgcn
+  topic: temporal-graphs
+  priority: essential
+  name: STGCN
+  title: 'Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting'
+  authors: Yu et al.
+  venue: IJCAI 2018
+  link: https://arxiv.org/abs/1709.04875
+  note: Replaces recurrence with temporal convolutions around graph convolution.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/VeritasYin/STGCN_IJCAI-18
+  - label: 'Code: PyTorch version'
+    url: https://github.com/hazdzz/STGCN
+
+- id: graph-wavenet
+  topic: temporal-graphs
+  priority: recommended
+  name: Graph WaveNet
+  title: Graph WaveNet for Deep Spatial-Temporal Graph Modeling
+  authors: Wu et al.
+  venue: IJCAI 2019
+  link: https://arxiv.org/abs/1906.00121
+  note: Learns the adjacency matrix from data, with dilated temporal convolutions.
+  support:
+  - label: 'Video: Robbie Earle (15 min)'
+    url: https://www.youtube.com/watch?v=qXTe92mBzDc
+  - label: 'Code: official'
+    url: https://github.com/nnzhan/Graph-WaveNet
+
+- id: tgn
+  topic: temporal-graphs
+  priority: recommended
+  name: TGN
+  title: Temporal Graph Networks for Deep Learning on Dynamic Graphs
+  authors: Rossi et al.
+  venue: ICML Workshop 2020
+  link: https://arxiv.org/abs/2006.10637
+  note: General framework with node memory for continuous-time dynamic graphs.
+  support:
+  - label: 'Video: Emanuele Rossi (9 min)'
+    url: https://www.youtube.com/watch?v=CdNAempch1E
+  - label: 'Video: The AI Epiphany (39 min)'
+    url: https://www.youtube.com/watch?v=0tw66aTfWaI
+  - label: 'Code: official'
+    url: https://github.com/twitter-research/tgn
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/tgn.py
+
+- id: temporal-graph-benchmark
+  topic: temporal-graphs
+  priority: recommended
+  name: Temporal Graph Benchmark
+  title: Temporal Graph Benchmark for Machine Learning on Temporal Graphs
+  authors: Huang et al.
+  venue: NeurIPS 2023
+  link: https://arxiv.org/abs/2307.01026
+  note: Shows that simple heuristics can beat complex temporal models on some tasks.
+  support:
+  - label: 'Video: Temporal Graph Learning (50 min)'
+    url: https://www.youtube.com/watch?v=QmYZOT_so9U
+  - label: 'Code: official'
+    url: https://github.com/shenyangHuang/TGB
+  - label: 'Notebook: loading data in PyG'
+    url: https://github.com/shenyangHuang/TGB/blob/main/docs/tutorials/Edge_data_pyg.ipynb
+
+- id: graphrnn
+  topic: graph-generation
+  priority: essential
+  name: GraphRNN
+  title: 'GraphRNN: Generating Realistic Graphs with Deep Auto-regressive Models'
+  authors: You et al.
+  venue: ICML 2018
+  link: https://arxiv.org/abs/1802.08773
+  note: Generates nodes and edges autoregressively under a breadth-first ordering.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/JiaxuanYou/graph-generation
+
+- id: digress
+  topic: graph-generation
+  priority: essential
+  name: DiGress
+  title: 'DiGress: Discrete Denoising diffusion for graph generation'
+  authors: Vignac et al.
+  venue: ICLR 2023
+  link: https://arxiv.org/abs/2209.14734
+  note: Discrete diffusion that edits node and edge types while keeping graphs sparse.
+  support:
+  - label: 'Video: Hannes Stärk (85 min)'
+    url: https://www.youtube.com/watch?v=LpNnL_FtnyE
+  - label: 'Code: official'
+    url: https://github.com/cvignac/DiGress
+
+- id: graphvae
+  topic: graph-generation
+  priority: recommended
+  name: GraphVAE
+  title: 'GraphVAE: Towards Generation of Small Graphs Using Variational Autoencoders'
+  authors: Simonovsky and Komodakis
+  venue: ICANN 2018
+  link: https://arxiv.org/abs/1802.03480
+  note: Generates small graphs in one shot, and exposes the graph-matching problem.
+  support:
+  - label: 'Code: baseline in the GraphRNN repository'
+    url: https://github.com/JiaxuanYou/graph-generation/tree/master/baselines/graphvae
+
+- id: gdss
+  topic: graph-generation
+  priority: recommended
+  name: GDSS
+  title: Score-based Generative Modeling of Graphs via the System of Stochastic Differential Equations
+  authors: Jo et al.
+  venue: ICML 2022
+  link: https://arxiv.org/abs/2202.02514
+  note: Continuous score-based diffusion over node features and adjacency.
+  support:
+  - label: 'Video: Hannes Stärk (67 min)'
+    url: https://www.youtube.com/watch?v=5bcSUrIggOY
+  - label: 'Code: official'
+    url: https://github.com/harryjo97/GDSS
+
+- id: position-graph-foundation-models-are-already-here
+  topic: foundation-models
+  priority: essential
+  name: 'Position: Graph Foundation Models Are Already Here'
+  title: 'Position: Graph Foundation Models are Already Here'
+  authors: Mao et al.
+  venue: ICML 2024
+  link: https://arxiv.org/abs/2402.02216
+  note: Frames transfer on graphs as the search for a shared graph vocabulary.
+  support:
+  - label: 'Code: list of papers, by the authors'
+    url: https://github.com/HaitaoMao/Awesome_Graph_Foundation_Models
+
+- id: one-for-all
+  topic: foundation-models
+  priority: recommended
+  name: One For All (OFA)
+  title: 'One for All: Towards Training One Graph Model for All Classification Tasks'
+  authors: Liu et al.
+  venue: ICLR 2024
+  link: https://arxiv.org/abs/2310.00149
+  note: Describes nodes and edges in text so that one model covers several domains.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/LechengKong/OneForAll
+
+- id: g-retriever
+  topic: foundation-models
+  priority: recommended
+  name: G-Retriever
+  title: 'G-Retriever: Retrieval-Augmented Generation for Textual Graph Understanding and Question Answering'
+  authors: He et al.
+  venue: NeurIPS 2024
+  link: https://arxiv.org/abs/2402.07630
+  note: Retrieves a relevant subgraph and passes it to a language model for question answering.
+  support:
+  - label: 'Video: Hannes Stärk (52 min)'
+    url: https://www.youtube.com/watch?v=00Tf1LcUoFA
+  - label: 'Code: official'
+    url: https://github.com/XiaoxinHe/G-Retriever
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/llm/g_retriever.py
+
+- id: graphrag
+  topic: foundation-models
+  priority: recommended
+  name: GraphRAG (From Local to Global)
+  title: 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization'
+  authors: Edge et al.
+  venue: arXiv 2024
+  link: https://arxiv.org/abs/2404.16130
+  note: Builds an entity graph and community summaries for corpus-level questions.
+  support:
+  - label: 'Video: Natural Language Processing Interest Group (44 min)'
+    url: https://www.youtube.com/watch?v=Y-s-k0pqAO8
+  - label: 'Code: official'
+    url: https://github.com/microsoft/graphrag
+  - label: 'Notebook: global search'
+    url: https://github.com/microsoft/graphrag/blob/main/docs/examples_notebooks/global_search.ipynb

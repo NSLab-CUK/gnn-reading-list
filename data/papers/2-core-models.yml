@@ -1,0 +1,485 @@
+# Papers for the stage "Core models". Copy a block to add a paper; the README explains each field.
+# priority: essential, recommended or optional. topic: an id from data/topics.yml.
+
+- id: deepwalk
+  topic: shallow-models
+  priority: essential
+  name: DeepWalk
+  title: 'DeepWalk: Online Learning of Social Representations'
+  authors: Perozzi et al.
+  venue: KDD 2014
+  link: https://arxiv.org/abs/1403.6652
+  note: Treats random walks as sentences and trains a skip-gram model on them.
+  support:
+  - label: 'Video: TechViz (18 min)'
+    url: https://www.youtube.com/watch?v=-uJL_ANy1jc
+  - label: 'Video: Steven Skiena (63 min)'
+    url: https://www.youtube.com/watch?v=LCDtdIAWPSA
+  - label: 'Code: official'
+    url: https://github.com/phanein/deepwalk
+  - label: 'Notebook: DeepWalk and node2vec in PyG'
+    url: https://colab.research.google.com/github/AntonioLonga/PytorchGeometricTutorial/blob/main/Tutorial11/Tutorial11.ipynb
+
+- id: node2vec
+  topic: shallow-models
+  priority: essential
+  name: node2vec
+  title: 'node2vec: Scalable Feature Learning for Networks'
+  authors: Grover and Leskovec
+  venue: KDD 2016
+  link: https://arxiv.org/abs/1607.00653
+  note: Adds two walk parameters that trade off breadth-first and depth-first exploration.
+  support:
+  - label: 'Video: KDD2016 video (26 min)'
+    url: https://www.youtube.com/watch?v=1_QH5BEP5BM
+  - label: 'Video: TechViz (15 min)'
+    url: https://www.youtube.com/watch?v=LpwGZG5j_q0
+  - label: 'Code: official'
+    url: https://github.com/aditya-grover/node2vec
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/node2vec.py
+  - label: 'Notebook: DeepWalk and node2vec in PyG'
+    url: https://colab.research.google.com/github/AntonioLonga/PytorchGeometricTutorial/blob/main/Tutorial11/Tutorial11.ipynb
+
+- id: line
+  topic: shallow-models
+  priority: recommended
+  name: LINE
+  title: 'LINE: Large-scale Information Network Embedding'
+  authors: Tang et al.
+  venue: WWW 2015
+  link: https://arxiv.org/abs/1503.03578
+  note: Preserves first- and second-order proximity with edge sampling on very large networks.
+  support:
+  - label: 'Video: TechViz (20 min)'
+    url: https://www.youtube.com/watch?v=VuqvD3qp76M
+  - label: 'Code: official'
+    url: https://github.com/tangjianpku/LINE
+
+- id: netmf
+  topic: shallow-models
+  priority: recommended
+  name: NetMF
+  title: 'Network Embedding as Matrix Factorization: Unifying DeepWalk, LINE, PTE, and node2vec'
+  authors: Qiu et al.
+  venue: WSDM 2018
+  link: https://arxiv.org/abs/1710.02971
+  note: Shows that DeepWalk, LINE, PTE and node2vec implicitly factorise matrices.
+  support:
+  - label: 'Video: Stanford Online (13 min)'
+    url: https://www.youtube.com/watch?v=r12qJZZVtqc
+  - label: 'Code: official'
+    url: https://github.com/xptree/NetMF
+
+- id: struc2vec
+  topic: shallow-models
+  priority: optional
+  name: struc2vec
+  title: 'struc2vec: Learning Node Representations from Structural Identity'
+  authors: Ribeiro et al.
+  venue: KDD 2017
+  link: https://arxiv.org/abs/1704.03165
+  note: Embeds nodes by structural role, so distant nodes with similar surroundings end up close.
+  support:
+  - label: 'Video: KDD2017 video (21 min)'
+    url: https://www.youtube.com/watch?v=5usgZOTy0YY
+  - label: 'Code: official'
+    url: https://github.com/leoribeiro/struc2vec
+
+- id: weisfeiler-lehman-graph-kernels
+  topic: shallow-models
+  priority: optional
+  name: Weisfeiler-Lehman Graph Kernels
+  title: Weisfeiler-Lehman Graph Kernels
+  authors: Shervashidze et al.
+  venue: JMLR 2011
+  link: https://jmlr.org/papers/v12/shervashidze11a.html
+  note: The kernel built on colour refinement; background for all later work on GNN expressiveness.
+  support:
+  - label: 'Video: Stanford Online (20 min)'
+    url: https://www.youtube.com/watch?v=buzsHTa4Hgs
+  - label: 'Code: GraKeL library'
+    url: https://github.com/ysig/GraKeL
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/wl_kernel.py
+
+- id: gcn
+  topic: spectral-gnns
+  priority: essential
+  name: GCN
+  title: Semi-Supervised Classification with Graph Convolutional Networks
+  authors: Kipf and Welling
+  venue: ICLR 2017
+  link: https://arxiv.org/abs/1609.02907
+  note: First-order simplification of ChebNet. The bridge between spectral and spatial views.
+  support:
+  - label: 'Video: Aladdin Persson (27 min)'
+    url: https://www.youtube.com/watch?v=5SintlY9hbY
+  - label: 'Article: Thomas Kipf, the author'
+    url: https://tkipf.github.io/graph-convolutional-networks/
+  - label: 'Code: official (PyTorch)'
+    url: https://github.com/tkipf/pygcn
+  - label: 'Notebook: GCN in DGL'
+    url: https://colab.research.google.com/github/dmlc/dgl/blob/master/notebooks/sparse/gcn.ipynb
+  - label: 'Notebook: node classification in PyG'
+    url: https://colab.research.google.com/drive/14OvFnAXggxB8vM4e8vSURUp1TaKnovzX
+
+- id: the-emerging-field-of-signal-processing-on-graphs
+  topic: spectral-gnns
+  priority: recommended
+  name: The Emerging Field of Signal Processing on Graphs
+  title: 'The Emerging Field of Signal Processing on Graphs: Extending High-Dimensional Data Analysis to Networks and Other Irregular Domains'
+  authors: Shuman et al.
+  venue: IEEE Signal Process. Mag. 2013
+  link: https://arxiv.org/abs/1211.0053
+  note: Tutorial on the graph Laplacian, graph Fourier transform and filtering.
+  support:
+  - label: 'Code: PyGSP toolbox'
+    url: https://github.com/epfl-lts2/pygsp
+
+- id: spectral-networks
+  topic: spectral-gnns
+  priority: recommended
+  name: Spectral Networks
+  title: Spectral Networks and Locally Connected Networks on Graphs
+  authors: Bruna et al.
+  venue: ICLR 2014
+  link: https://arxiv.org/abs/1312.6203
+  note: First spectral CNN on graphs, with filters defined on Laplacian eigenvectors.
+  support:
+  - label: 'Video: ICLR (21 min)'
+    url: https://www.youtube.com/watch?v=xk17mfFxkag
+  - label: 'Notebook: spectral methods in PyG'
+    url: https://colab.research.google.com/github/AntonioLonga/PytorchGeometricTutorial/blob/main/Tutorial4/Tutorial4.ipynb
+
+- id: chebnet
+  topic: spectral-gnns
+  priority: recommended
+  name: ChebNet
+  title: Convolutional Neural Networks on Graphs with Fast Localized Spectral Filtering
+  authors: Defferrard et al.
+  venue: NeurIPS 2016
+  link: https://arxiv.org/abs/1606.09375
+  note: Replaces the eigendecomposition with localised Chebyshev polynomial filters.
+  support:
+  - label: 'Video: Michaël Defferrard (3 min)'
+    url: https://www.youtube.com/watch?v=cIA_m7vwOVQ
+  - label: 'Video: Maziar Raissi (14 min)'
+    url: https://www.youtube.com/watch?v=PRfB6XMT2dQ
+  - label: 'Code: official'
+    url: https://github.com/mdeff/cnn_graph
+
+- id: sgc
+  topic: spectral-gnns
+  priority: recommended
+  name: SGC
+  title: Simplifying Graph Convolutional Networks
+  authors: Wu et al.
+  venue: ICML 2019
+  link: https://arxiv.org/abs/1902.07153
+  note: Removes the nonlinearities from GCN and shows that what remains is a low-pass filter plus a linear classifier.
+  support:
+  - label: 'Video: Jeongwhan Choi (15 min)'
+    url: https://www.youtube.com/watch?v=93AhqOQmZl4
+  - label: 'Code: official'
+    url: https://github.com/Tiiiger/SGC
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/sgc.py
+  - label: 'Notebook: graph diffusion in DGL'
+    url: https://colab.research.google.com/github/dmlc/dgl/blob/master/notebooks/sparse/graph_diffusion.ipynb
+
+- id: bernnet
+  topic: spectral-gnns
+  priority: optional
+  name: BernNet
+  title: 'BernNet: Learning Arbitrary Graph Spectral Filters via Bernstein Approximation'
+  authors: He et al.
+  venue: NeurIPS 2021
+  link: https://arxiv.org/abs/2106.10994
+  note: Learns arbitrary spectral filters through a Bernstein polynomial basis.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/ivam-he/BernNet
+
+- id: graphsage
+  topic: spatial-gnns
+  priority: essential
+  name: GraphSAGE
+  title: Inductive Representation Learning on Large Graphs
+  authors: Hamilton et al.
+  venue: NeurIPS 2017
+  link: https://arxiv.org/abs/1706.02216
+  note: Samples and aggregates neighbours, which makes the model inductive on unseen nodes.
+  support:
+  - label: 'Video: The AI Epiphany (44 min)'
+    url: https://www.youtube.com/watch?v=vinQCnizqDA
+  - label: 'Video: TechViz (13 min)'
+    url: https://www.youtube.com/watch?v=3AzphNf5ja8
+  - label: 'Project page: Stanford SNAP'
+    url: https://snap.stanford.edu/graphsage/
+  - label: 'Code: official'
+    url: https://github.com/williamleif/GraphSAGE
+  - label: 'Code: simple PyTorch version by the author'
+    url: https://github.com/williamleif/graphsage-simple
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/reddit.py
+
+- id: mpnn
+  topic: spatial-gnns
+  priority: essential
+  name: MPNN (Neural Message Passing for Quantum Chemistry)
+  title: Neural Message Passing for Quantum Chemistry
+  authors: Gilmer et al.
+  venue: ICML 2017
+  link: https://arxiv.org/abs/1704.01212
+  note: Defines the message–update–readout framework used by nearly every later paper.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/brain-research/mpnn
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/qm9_nn_conv.py
+
+- id: jumping-knowledge-networks
+  topic: spatial-gnns
+  priority: recommended
+  name: Jumping Knowledge Networks
+  title: Representation Learning on Graphs with Jumping Knowledge Networks
+  authors: Xu et al.
+  venue: ICML 2018
+  link: https://arxiv.org/abs/1806.03536
+  note: Relates a node's receptive field to random walks and combines the outputs of all layers.
+  support:
+  - label: 'Video: Farshad Noravesh (12 min)'
+    url: https://www.youtube.com/watch?v=n_DXfFsokfA
+  - label: 'Code: DGL example'
+    url: https://github.com/dmlc/dgl/tree/master/examples/pytorch/jknet
+
+- id: pna
+  topic: spatial-gnns
+  priority: recommended
+  name: PNA
+  title: Principal Neighbourhood Aggregation for Graph Nets
+  authors: Corso et al.
+  venue: NeurIPS 2020
+  link: https://arxiv.org/abs/2004.05718
+  note: Argues that one aggregator is insufficient for continuous features and combines several.
+  support:
+  - label: 'Video: Andrei Margeloiu - Machine Learning (36 min)'
+    url: https://www.youtube.com/watch?v=i7pFDKrlb3I
+  - label: 'Code: official'
+    url: https://github.com/lukecavabarrett/pna
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/pna.py
+  - label: 'Notebook: aggregation and PNA in PyG'
+    url: https://colab.research.google.com/github/AntonioLonga/PytorchGeometricTutorial/blob/main/Tutorial5/Aggregation%20Tutorial.ipynb
+
+- id: design-space-for-graph-neural-networks
+  topic: spatial-gnns
+  priority: recommended
+  name: Design Space for Graph Neural Networks
+  title: Design Space for Graph Neural Networks
+  authors: You et al.
+  venue: NeurIPS 2020
+  link: https://arxiv.org/abs/2011.08843
+  note: Large controlled study of layer, depth and training choices; useful before tuning a model.
+  support:
+  - label: 'Video: Stanford Online (18 min)'
+    url: https://www.youtube.com/watch?v=8OhnwzT9ypg
+  - label: 'Code: official'
+    url: https://github.com/snap-stanford/GraphGym
+
+- id: the-graph-neural-network-model
+  topic: spatial-gnns
+  priority: optional
+  name: The Graph Neural Network Model
+  title: The Graph Neural Network Model
+  authors: Scarselli et al.
+  venue: IEEE TNN 2009
+  link: https://doi.org/10.1109/TNN.2008.2005605
+  note: The original recurrent GNN, iterated to a fixed point.
+  support:
+  - label: 'Code: PyTorch version'
+    url: https://github.com/mtiezzi/torch_gnn
+  - label: 'Notebook: recurrent GNNs in PyG'
+    url: https://colab.research.google.com/github/AntonioLonga/PytorchGeometricTutorial/blob/main/Tutorial9/RecGNN_tutorial.ipynb
+
+- id: gat
+  topic: attentive-gnns
+  priority: essential
+  name: GAT
+  title: Graph Attention Networks
+  authors: Veličković et al.
+  venue: ICLR 2018
+  link: https://arxiv.org/abs/1710.10903
+  note: Learns a weight for each neighbour through masked self-attention.
+  support:
+  - label: 'Video: The AI Epiphany (38 min)'
+    url: https://www.youtube.com/watch?v=uFLeKkXWq2c
+  - label: 'Video: DeepFindr (15 min)'
+    url: https://www.youtube.com/watch?v=A-yKQamf2Fc
+  - label: 'Article: Petar Veličković, the author'
+    url: https://petar-v.com/GAT/
+  - label: 'Code: official'
+    url: https://github.com/PetarV-/GAT
+  - label: 'Notebook: The Annotated GAT'
+    url: https://github.com/gordicaleksa/pytorch-GAT/blob/main/The%20Annotated%20GAT%20%28Cora%29.ipynb
+  - label: 'Notebook: GAT in PyG'
+    url: https://colab.research.google.com/github/AntonioLonga/PytorchGeometricTutorial/blob/main/Tutorial3/Tutorial3.ipynb
+  - label: 'Tutorial: annotated code, labml.ai'
+    url: https://nn.labml.ai/graphs/gat/index.html
+
+- id: gatv2
+  topic: attentive-gnns
+  priority: essential
+  name: GATv2 (How Attentive are GATs?)
+  title: How Attentive are Graph Attention Networks?
+  authors: Brody et al.
+  venue: ICLR 2022
+  link: https://arxiv.org/abs/2105.14491
+  note: Proves that GAT's neighbour ranking does not depend on the query node, and fixes it.
+  support:
+  - label: 'Video: LatentShift (17 min)'
+    url: https://www.youtube.com/watch?v=e4Upa7sf7gM
+  - label: 'Code: official'
+    url: https://github.com/tech-srl/how_attentive_are_gats
+  - label: 'Tutorial: annotated code, labml.ai'
+    url: https://nn.labml.ai/graphs/gatv2/index.html
+
+- id: han
+  topic: attentive-gnns
+  priority: recommended
+  name: HAN
+  title: Heterogeneous Graph Attention Network
+  authors: Wang et al.
+  venue: WWW 2019
+  link: https://arxiv.org/abs/1903.07293
+  note: Applies node-level and metapath-level attention to heterogeneous graphs.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/Jhy1993/HAN
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/hetero/han_imdb.py
+
+- id: supergat
+  topic: attentive-gnns
+  priority: optional
+  name: SuperGAT
+  title: 'How to Find Your Friendly Neighborhood: Graph Attention Design with Self-Supervision'
+  authors: Kim and Oh
+  venue: ICLR 2021
+  link: https://arxiv.org/abs/2204.04879
+  note: Supervises attention with edge prediction and links attention design to homophily and degree.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/dongkwan-kim/SuperGAT
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/super_gat.py
+
+- id: gae-vgae
+  topic: graph-autoencoders
+  priority: essential
+  name: GAE / VGAE
+  title: Variational Graph Auto-Encoders
+  authors: Kipf and Welling
+  venue: NeurIPS Workshop 2016
+  link: https://arxiv.org/abs/1611.07308
+  note: A GCN encoder with an inner-product decoder. The baseline for link prediction and graph generation.
+  support:
+  - label: 'Video: Antonio Longa (46 min)'
+    url: https://www.youtube.com/watch?v=qA6U4nIK62E
+  - label: 'Code: official'
+    url: https://github.com/tkipf/gae
+  - label: 'Notebook: GAE and VGAE in PyG'
+    url: https://colab.research.google.com/github/AntonioLonga/PytorchGeometricTutorial/blob/main/Tutorial6/Tutorial6.ipynb
+
+- id: sdne
+  topic: graph-autoencoders
+  priority: recommended
+  name: SDNE
+  title: Structural Deep Network Embedding
+  authors: Wang et al.
+  venue: KDD 2016
+  link: https://doi.org/10.1145/2939672.2939753
+  note: Deep autoencoder on adjacency rows; the link between shallow embeddings and graph autoencoders.
+  support:
+  - label: 'Video: KDD2016 video (22 min)'
+    url: https://www.youtube.com/watch?v=SHLWSQkvnL4
+  - label: 'Code: GraphEmbedding library'
+    url: https://github.com/shenweichen/GraphEmbedding
+
+- id: arga
+  topic: graph-autoencoders
+  priority: recommended
+  name: ARGA
+  title: Adversarially Regularized Graph Autoencoder for Graph Embedding
+  authors: Pan et al.
+  venue: IJCAI 2018
+  link: https://arxiv.org/abs/1802.04407
+  note: Regularises the latent space of a graph autoencoder with adversarial training.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/TrustAGI-Lab/ARGA
+  - label: 'Notebook: ARGA in PyG'
+    url: https://colab.research.google.com/github/AntonioLonga/PytorchGeometricTutorial/blob/main/Tutorial7/Tutorial7.ipynb
+
+- id: graphmae
+  topic: graph-autoencoders
+  priority: recommended
+  name: GraphMAE
+  title: 'GraphMAE: Self-Supervised Masked Graph Autoencoders'
+  authors: Hou et al.
+  venue: KDD 2022
+  link: https://arxiv.org/abs/2205.10803
+  note: Reconstructs masked node features, which made generative pre-training competitive with contrastive methods.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/THUDM/GraphMAE
+
+- id: diffpool
+  topic: graph-pooling
+  priority: essential
+  name: DiffPool
+  title: Hierarchical Graph Representation Learning with Differentiable Pooling
+  authors: Ying et al.
+  venue: NeurIPS 2018
+  link: https://arxiv.org/abs/1806.08804
+  note: Learns soft cluster assignments to build a hierarchy for graph classification.
+  support:
+  - label: 'Video: Dr. Kishalay Das KD (18 min)'
+    url: https://www.youtube.com/watch?v=06zDheaNj64
+  - label: 'Code: official'
+    url: https://github.com/RexYing/diffpool
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/proteins_diff_pool.py
+  - label: 'Notebook: DiffPool in PyG'
+    url: https://colab.research.google.com/github/AntonioLonga/PytorchGeometricTutorial/blob/main/Tutorial16/Tutorial16.ipynb
+
+- id: sagpool
+  topic: graph-pooling
+  priority: recommended
+  name: SAGPool
+  title: Self-Attention Graph Pooling
+  authors: Lee et al.
+  venue: ICML 2019
+  link: https://arxiv.org/abs/1904.08082
+  note: Keeps the highest-scoring nodes, using scores from a graph convolution.
+  support:
+  - label: 'Video: Farshad Noravesh (10 min)'
+    url: https://www.youtube.com/watch?v=Yz4BSqVpgpY
+  - label: 'Code: official'
+    url: https://github.com/inyeoplee77/SAGPool
+  - label: 'Code: DGL example'
+    url: https://github.com/dmlc/dgl/tree/master/examples/pytorch/sagpool
+
+- id: rethinking-pooling-in-gnns
+  topic: graph-pooling
+  priority: optional
+  name: Rethinking Pooling in GNNs
+  title: Rethinking pooling in graph neural networks
+  authors: Mesquita et al.
+  venue: NeurIPS 2020
+  link: https://arxiv.org/abs/2010.11418
+  note: Finds that randomised or complement-graph clusters do not reduce performance. Read it straight after DiffPool.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/AaltoPML/Rethinking-pooling-in-GNNs

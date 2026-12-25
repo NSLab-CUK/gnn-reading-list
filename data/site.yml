@@ -1,0 +1,36 @@
+# Settings for the whole site: menu, logo, footer and URL shortcuts.
+
+logo: assets/images/logo-wide.png
+logo_alt: Network Science Lab, The Catholic University of Korea
+logo_link: https://nslab-cuk.github.io/
+
+# Optional. The address of the GitHub repository.
+# When set, the footer shows "Suggest a paper" and "Edit this site" links.
+repository: https://github.com/NSLab-CUK/gnn-reading-list
+
+menu:
+  - label: Roadmap
+    page: index.html
+    about: What to learn first, and what each topic opens.
+  - label: Concepts
+    page: concepts.html
+    about: Vocabulary, graph properties and a depth demo.
+  - label: Reading list
+    page: papers.html
+    about: Every paper, with search, filters and progress.
+  - label: Debates
+    page: debates.html
+    about: Papers that disagree, paired for discussion.
+  - label: Courses and code
+    page: courses.html
+    about: Lectures, videos, notebooks, assignments, books and benchmarks.
+
+footer: © 2026 Network Science Lab (NSLab), The Catholic University of Korea
+
+# Use a shortcut in any url field, in quotes: '{cs224w}/slides/01-intro.pdf'.
+# When a course moves to a new year, change the address here once.
+url_shortcuts:
+  cs224w: https://web.stanford.edu/class/cs224w
+  nslab_site: https://nslab-cuk.github.io/Graph-Neural-Networks-Fall-2026
+  nslab_files: https://github.com/NSLab-CUK/Graph-Neural-Networks-Fall-2026/blob/main
+  nslab_colab: https://colab.research.google.com/github/NSLab-CUK/Graph-Neural-Networks-Fall-2026/blob/main

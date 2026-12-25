@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GNN Reading List</title>
+  <meta name="description" content="What to read first when you start graph neural networks: a map of topics, papers and course material.">
+  <link rel="icon" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/roadmap.js"></script>
+</head>
+<body>
+  <!-- The menu, logo and footer come from data/site.yml. -->
+  <header id="site-header"></header>
+
+  <main>
+    <section class="hero">
+      <h1>Graph neural networks: a reading list</h1>
+      <p>Begin with orientation and work through the stages in order. Finish the first three before you choose a direction, because graph transformers, pre-training and every application reuse their vocabulary.</p>
+    </section>
+
+    <section class="wrap" aria-label="Map of topics">
+      <div id="map" class="map"></div>
+      <div class="map-notes">
+        <p id="map-help" class="hint"><span class="wide-only"><span class="key"></span>Learn this first. <span class="key dashed"></span>Also uses ideas from this topic. Point at a topic to see its connections and the reasons.</span> Select a topic to open its papers. Numbers count the papers you have marked as read.</p>
+        <div id="map-reasons"></div>
+      </div>
+    </section>
+
+    <section class="tint">
+      <div class="wrap">
+        <h2>Where to go next</h2>
+        <ul id="page-links" class="page-links"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <noscript>This site needs JavaScript to show its content.</noscript>
+</body>
+</html>

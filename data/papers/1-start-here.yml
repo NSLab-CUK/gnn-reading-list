@@ -1,0 +1,102 @@
+# Papers for the stage "Start here". Copy a block to add a paper; the README explains each field.
+# priority: essential, recommended or optional. topic: an id from data/topics.yml.
+
+- id: a-gentle-introduction-to-graph-neural-networks
+  topic: orientation
+  priority: essential
+  name: A Gentle Introduction to Graph Neural Networks
+  title: A Gentle Introduction to Graph Neural Networks
+  authors: Sanchez-Lengeling et al.
+  venue: Distill 2021
+  link: https://distill.pub/2021/gnn-intro/
+  note: Interactive article that builds a GNN layer piece by piece. The easiest possible first read.
+  support:
+  - label: 'Video: ritvikmath (12 min)'
+    url: https://www.youtube.com/watch?v=ICtL_tfcw7M
+
+- id: understanding-convolutions-on-graphs
+  topic: orientation
+  priority: essential
+  name: Understanding Convolutions on Graphs
+  title: Understanding Convolutions on Graphs
+  authors: Daigavane et al.
+  venue: Distill 2021
+  link: https://distill.pub/2021/understanding-gnns/
+  note: Interactive companion that moves from polynomial filters on the Laplacian to modern layers.
+
+- id: everything-is-connected
+  topic: orientation
+  priority: essential
+  name: Everything is Connected
+  title: 'Everything is Connected: Graph Neural Networks'
+  authors: Veličković
+  venue: Curr. Opin. Struct. Biol. 2023
+  link: https://arxiv.org/abs/2301.08210
+  note: Short overview that sorts GNN layers into convolutional, attentional and message-passing types.
+  support:
+  - label: 'Video: Petar Veličković (33 min)'
+    url: https://www.youtube.com/watch?v=5h6MbQ_65-o
+
+- id: graph-neural-networks
+  topic: orientation
+  priority: recommended
+  name: Graph neural networks (primer)
+  title: Graph neural networks
+  authors: Corso et al.
+  venue: Nat. Rev. Methods Primers 2024
+  link: https://doi.org/10.1038/s43586-024-00294-7
+  note: Practitioner-oriented primer covering design choices, applications and limits.
+
+- id: a-comprehensive-survey-on-gnns
+  topic: orientation
+  priority: recommended
+  name: A Comprehensive Survey on GNNs
+  title: A Comprehensive Survey on Graph Neural Networks
+  authors: Wu et al.
+  venue: IEEE TNNLS 2021
+  link: https://arxiv.org/abs/1901.00596
+  note: 'The standard taxonomy: recurrent, convolutional, autoencoder and spatio-temporal GNNs.'
+
+- id: graph-representation-learning-and-its-applications
+  topic: orientation
+  priority: recommended
+  name: Graph Representation Learning and Its Applications
+  title: 'Graph Representation Learning and Its Applications: A Survey'
+  authors: Hoang et al.
+  venue: Sensors 2023
+  link: https://doi.org/10.3390/s23084168
+  note: Survey co-authored by the NSLab group; spans graph kernels, shallow embeddings, deep GNNs and applications.
+
+- id: representation-learning-on-graphs
+  topic: orientation
+  priority: optional
+  name: Representation Learning on Graphs
+  title: 'Representation Learning on Graphs: Methods and Applications'
+  authors: Hamilton et al.
+  venue: IEEE Data Eng. Bull. 2017
+  link: https://arxiv.org/abs/1709.05584
+  note: Introduces the encoder–decoder view that unifies shallow embeddings and early GNNs.
+  support:
+  - label: 'Video: McGill Artificial Intelligence Society (60 min)'
+    url: https://www.youtube.com/watch?v=fbRDfhNrCwo
+
+- id: geometric-deep-learning
+  topic: orientation
+  priority: optional
+  name: Geometric Deep Learning (proto-book)
+  title: 'Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges'
+  authors: Bronstein et al.
+  venue: arXiv 2021
+  link: https://arxiv.org/abs/2104.13478
+  note: Derives CNNs, GNNs and Transformers from symmetry. Long; read it after the core papers.
+  support:
+  - label: 'Video: One world theoretical machine learning (53 min)'
+    url: https://www.youtube.com/watch?v=Yjn-fF1HBnA
+  - label: 'Video: Michael Bronstein (38 min)'
+    url: https://www.youtube.com/watch?v=w6Pw4MOzMuo
+  - label: 'Notebook: expressive GNNs, by the course team'
+    url: https://colab.research.google.com/drive/1Z0D10BFMdbsTM7lwPYrrJCe7z4yD48EE
+  - label: 'Notebook: group equivariant networks'
+    url: https://colab.research.google.com/drive/1h7U15-qFC2yy6roRIfLPk5TSlo6sONsm
+  - label: 'Notebook: geometric GNNs'
+    url: https://colab.research.google.com/drive/1p9vlVAUcQZXQjulA7z_FyPrB9UXFATrR

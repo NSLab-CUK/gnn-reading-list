@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courses and code | GNN Reading List</title>
+  <meta name="description" content="Graph neural network courses, videos, notebooks, assignments, books and benchmarks.">
+  <link rel="icon" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/courses.js"></script>
+</head>
+<body>
+  <!-- The menu, logo and footer come from data/site.yml. -->
+  <header id="site-header"></header>
+
+  <main>
+    <section class="wrap">
+      <h1>Two courses, matched by topic</h1>
+      <p><a href="https://web.stanford.edu/class/cs224w/" target="_blank" rel="noopener">Stanford CS224W</a> (Fall 2026) is broader, with strong coverage of relational data and knowledge graphs. <a href="https://nslab-cuk.github.io/Graph-Neural-Networks-Fall-2026/" target="_blank" rel="noopener">NSLab at the Catholic University of Korea</a> (Fall 2026) spends more time on depth, heterophily and trust, and pairs its topics with notebooks and assignments.</p>
+      <table class="courses">
+        <thead><tr><th>Topic</th><th>CS224W</th><th>NSLab</th></tr></thead>
+        <tbody id="course-table"></tbody>
+      </table>
+      <p class="hint">Current CS224W recordings are only on Stanford’s Canvas. The public videos are mostly from 2021, with some from 2023, so lecture numbers differ.</p>
+    </section>
+
+    <section class="tint">
+      <div class="wrap">
+        <h2>Videos</h2>
+        <p>Watch one introduction, then follow one course. Use the talks when you reach their topic on the roadmap.</p>
+        <div id="videos" class="cards"></div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>Code and assignments</h2>
+      <p>Build one layer yourself before you use a library. After that, change a working example instead of starting from an empty file.</p>
+      <div id="code" class="cards"></div>
+    </section>
+
+    <section class="tint">
+      <div class="wrap">
+        <h2>Books</h2>
+        <p>One book on graph neural networks is enough to begin. Use the background books to fill a gap when you meet one.</p>
+        <div id="books" class="cards"></div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>Benchmarks</h2>
+      <p>Choose a benchmark that tests your claim, use its official split, and compare with a tuned GCN and a simple MLP.</p>
+      <div id="benchmarks" class="cards"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <noscript>This site needs JavaScript to show its content.</noscript>
+</body>
+</html>

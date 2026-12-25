@@ -1,0 +1,191 @@
+# The table that matches the two courses. Use [] where a course has no lecture on the topic.
+
+- topic: Introduction and embeddings
+  cs224w:
+  - label: 1. Introduction
+    url: '{cs224w}/slides/01-intro.pdf'
+  - label: 2. Node embeddings
+    url: '{cs224w}/slides/02-nodeemb.pdf'
+  nslab:
+  - label: Week 1 slides
+    url: '{nslab_files}/W1/Slides_1.pdf'
+  - label: sample
+    url: '{nslab_colab}/W1/Sample_Code_1.ipynb'
+  - label: practice
+    url: '{nslab_colab}/W1/PracticeCode_1.ipynb'
+  - label: assignment
+    url: '{nslab_site}/assignments/a01'
+
+- topic: Message passing
+  cs224w:
+  - label: 3. Graph neural networks
+    url: '{cs224w}/slides/03-GNN1.pdf'
+  - label: 4. General perspective
+    url: '{cs224w}/slides/04-GNN2.pdf'
+  nslab:
+  - label: Week 2 slides
+    url: '{nslab_files}/W2/Slides_2.pdf'
+  - label: sample
+    url: '{nslab_colab}/W2/SampleCode_2.ipynb'
+  - label: practice
+    url: '{nslab_colab}/W2/PracticeCode_2.ipynb'
+  - label: assignment
+    url: '{nslab_site}/assignments/a02'
+
+- topic: Pooling and attention
+  cs224w:
+  - label: 5. Augmentation and training
+    url: '{cs224w}/slides/05-GNN3.pdf'
+  nslab:
+  - label: Week 7 slides
+    url: '{nslab_files}/W7/Slides_7.pdf'
+  - label: sample
+    url: '{nslab_colab}/W7/SampleCode_7.ipynb'
+  - label: practice
+    url: '{nslab_colab}/W7/PracticeCode_7.ipynb'
+  - label: assignment
+    url: '{nslab_site}/assignments/a07'
+
+- topic: Expressive power
+  cs224w:
+  - label: 6. Theory of GNNs
+    url: '{cs224w}/slides/06-theory.pdf'
+  - label: 7. Powerful encoders
+    url: '{cs224w}/slides/07-theory2.pdf'
+  nslab:
+  - label: Week 3 slides
+    url: '{nslab_files}/W3/Slides_3.pdf'
+  - label: sample
+    url: '{nslab_colab}/W3/SampleCode_3.ipynb'
+  - label: practice
+    url: '{nslab_colab}/W3/PracticeCode_3.ipynb'
+  - label: assignment
+    url: '{nslab_site}/assignments/a03'
+
+- topic: Scalability
+  cs224w: []
+  nslab:
+  - label: Week 4 slides
+    url: '{nslab_files}/W4/Slides_4.pdf'
+  - label: sample
+    url: '{nslab_colab}/W4/SampleCode_4.ipynb'
+  - label: practice
+    url: '{nslab_colab}/W4/PracticeCode_4.ipynb'
+  - label: assignment
+    url: '{nslab_site}/assignments/a04'
+
+- topic: Depth and over-squashing
+  cs224w: []
+  nslab:
+  - label: Week 5 slides
+    url: '{nslab_files}/W5/Slides_5.pdf'
+  - label: sample
+    url: '{nslab_colab}/W5/SampleCode_5.ipynb'
+  - label: practice
+    url: '{nslab_colab}/W5/PracticeCode_5.ipynb'
+  - label: assignment
+    url: '{nslab_site}/assignments/a05'
+
+- topic: Heterophily and structure learning
+  cs224w: []
+  nslab:
+  - label: Week 6 slides
+    url: '{nslab_files}/W6/Slides_6.pdf'
+  - label: sample
+    url: '{nslab_colab}/W6/SampleCode_6.ipynb'
+  - label: practice
+    url: '{nslab_colab}/W6/PracticeCode_6.ipynb'
+  - label: assignment
+    url: '{nslab_site}/assignments/a06'
+
+- topic: Explainability and robustness
+  cs224w: []
+  nslab:
+  - label: Week 9 slides
+    url: '{nslab_files}/W9/Slides_9.pdf'
+  - label: sample
+    url: '{nslab_colab}/W9/SampleCode_9.ipynb'
+  - label: practice
+    url: '{nslab_colab}/W9/PracticeCode_9.ipynb'
+  - label: assignment
+    url: '{nslab_site}/assignments/a09'
+
+- topic: Graph transformers
+  cs224w:
+  - label: 8. Graph transformers
+    url: '{cs224w}/slides/08-graph-transformer1.pdf'
+  nslab:
+  - label: Week 10 slides
+    url: '{nslab_files}/W10/Slides_10.pdf'
+  - label: sample
+    url: '{nslab_colab}/W10/SampleCode_10.ipynb'
+  - label: practice
+    url: '{nslab_colab}/W10/PracticeCode_10.ipynb'
+  - label: assignment
+    url: '{nslab_site}/assignments/a10'
+
+- topic: Heterogeneous and knowledge graphs
+  cs224w:
+  - label: 9. Heterogeneous graphs
+    url: '{cs224w}/slides/09-hetero.pdf'
+  - label: 10. Knowledge graphs
+    url: '{cs224w}/slides/10-kg.pdf'
+  - label: 17. GraphRAG
+    url: '{cs224w}/slides/GraphRAG.pdf'
+  nslab:
+  - label: Week 14 slides
+    url: '{nslab_files}/W14/Slides_14.pdf'
+  - label: sample
+    url: '{nslab_colab}/W14/SampleCode_14.ipynb'
+  - label: practice
+    url: '{nslab_colab}/W14/PracticeCode_14.ipynb'
+  - label: assignment
+    url: '{nslab_site}/assignments/a14'
+
+- topic: Recommendation and molecules
+  cs224w:
+  - label: 11. Recommender systems
+    url: '{cs224w}/slides/11-recsys.pdf'
+  nslab:
+  - label: Week 13 slides
+    url: '{nslab_files}/W13/Slides_13.pdf'
+  - label: sample
+    url: '{nslab_colab}/W13/SampleCode_13.ipynb'
+  - label: practice
+    url: '{nslab_colab}/W13/PracticeCode_13.ipynb'
+  - label: assignment
+    url: '{nslab_site}/assignments/a13'
+
+- topic: Relational deep learning
+  cs224w:
+  - label: 12. Relational deep learning
+    url: '{cs224w}/slides/12-RDL.pdf'
+  - label: 13. Advanced architectures
+    url: '{cs224w}/slides/13-Advanced_topics_RDL.pdf'
+  nslab: []
+
+- topic: Generation
+  cs224w:
+  - label: 18. Deep generative models
+    url: '{cs224w}/slides/18-deep-generation.pdf'
+  nslab:
+  - label: Week 11 slides
+    url: '{nslab_files}/W11/Slides_11.pdf'
+  - label: sample
+    url: '{nslab_colab}/W11/SampleCode_11.ipynb'
+  - label: practice
+    url: '{nslab_colab}/W11/PracticeCode_11.ipynb'
+  - label: assignment
+    url: '{nslab_site}/assignments/a11'
+
+- topic: Spatio-temporal graphs
+  cs224w: []
+  nslab:
+  - label: Week 12 slides
+    url: '{nslab_files}/W12/Slides_12.pdf'
+  - label: sample
+    url: '{nslab_colab}/W12/SampleCode_12.ipynb'
+  - label: practice
+    url: '{nslab_colab}/W12/PracticeCode_12.ipynb'
+  - label: assignment
+    url: '{nslab_site}/assignments/a12'

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Papers | GNN Reading List</title>
+  <meta name="description" content="An annotated reading list of graph neural network papers, sorted by topic and priority.">
+  <link rel="icon" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/papers.js"></script>
+</head>
+<body>
+  <!-- The menu, logo and footer come from data/site.yml. -->
+  <header id="site-header"></header>
+
+  <main>
+    <section class="wrap">
+      <h1>Reading list</h1>
+      <p>Each paper has a priority within its topic. It says how much a beginner needs the paper, not how good the paper is.</p>
+      <div id="filters">
+        <div class="priorities" role="group" aria-label="Filter by priority">
+          <button type="button" data-priority="essential"><span class="priority essential">Essential</span><b></b><span>Read these first. The rest of the topic builds on them.</span></button>
+          <button type="button" data-priority="recommended"><span class="priority recommended">Recommended</span><b></b><span>Read these when you work on the topic.</span></button>
+          <button type="button" data-priority="optional"><span class="priority optional">Optional</span><b></b><span>Extra depth. Safe to skip at the start.</span></button>
+        </div>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search title, author, venue or note" aria-label="Search papers">
+          <select id="topic-jump" aria-label="Jump to a topic"><option value="">Jump to a topic</option></select>
+          <button type="button" data-priority="all">All priorities</button>
+          <button type="button" id="unread">Unread only</button>
+        </div>
+      </div>
+      <p id="count" class="hint" aria-live="polite"></p>
+      <div class="with-toc">
+        <nav id="toc" aria-label="Contents of the reading list"></nav>
+        <div id="paper-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <noscript>This site needs JavaScript to show its content.</noscript>
+</body>
+</html>

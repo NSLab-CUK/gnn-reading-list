@@ -1,0 +1,199 @@
+# Papers for the stage "Discussion papers". Copy a block to add a paper; the README explains each field.
+# priority: essential, recommended or optional. topic: an id from data/topics.yml.
+
+- id: pitfalls-of-gnn-evaluation
+  topic: discussion
+  priority: essential
+  name: Pitfalls of GNN Evaluation
+  title: Pitfalls of Graph Neural Network Evaluation
+  authors: Shchur et al.
+  venue: NeurIPS Workshop 2018
+  link: https://arxiv.org/abs/1811.05868
+  note: Shows that a different data split can reverse the ranking of models.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/shchur/gnn-benchmark
+
+- id: a-fair-comparison-of-gnns-for-graph-classification
+  topic: discussion
+  priority: essential
+  name: A Fair Comparison of GNNs for Graph Classification
+  title: A Fair Comparison of Graph Neural Networks for Graph Classification
+  authors: Errica et al.
+  venue: ICLR 2020
+  link: https://arxiv.org/abs/1912.09893
+  note: Finds that structure-agnostic baselines match GNNs on several datasets.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/diningphil/gnn-comparison
+
+- id: open-graph-benchmark
+  topic: discussion
+  priority: essential
+  name: Open Graph Benchmark
+  title: 'Open Graph Benchmark: Datasets for Machine Learning on Graphs'
+  authors: Hu et al.
+  venue: NeurIPS 2020
+  link: https://arxiv.org/abs/2005.00687
+  note: Realistic datasets, splits and leaderboards. Use these instead of Cora alone.
+  support:
+  - label: 'Video: Antonio Longa (24 min)'
+    url: https://www.youtube.com/watch?v=DOFM2e_o5lU
+  - label: 'Code: official'
+    url: https://github.com/snap-stanford/ogb
+
+- id: correct-and-smooth
+  topic: discussion
+  priority: essential
+  name: Correct and Smooth
+  title: Combining Label Propagation and Simple Models Out-performs Graph Neural Networks
+  authors: Huang et al.
+  venue: ICLR 2021
+  link: https://arxiv.org/abs/2010.13993
+  note: Label propagation with a shallow model matches or exceeds many GNNs on several transductive benchmarks.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/CUAI/CorrectAndSmooth
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/correct_and_smooth.py
+
+- id: a-critical-look-at-gnn-evaluation-under-heterophily
+  topic: discussion
+  priority: essential
+  name: A Critical Look at GNN Evaluation under Heterophily
+  title: 'A critical look at the evaluation of GNNs under heterophily: Are we really making progress?'
+  authors: Platonov et al.
+  venue: ICLR 2023
+  link: https://arxiv.org/abs/2302.11640
+  note: Finds duplicate nodes in standard datasets; standard GNNs often beat specialised ones on cleaner data.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/yandex-research/heterophilous-graphs
+
+- id: where-did-the-gap-go
+  topic: discussion
+  priority: essential
+  name: Where Did the Gap Go?
+  title: Where Did the Gap Go? Reassessing the Long-Range Graph Benchmark
+  authors: Tönshoff et al.
+  venue: TMLR 2024
+  link: https://arxiv.org/abs/2309.00367
+  note: With basic tuning, message-passing models close much of the reported gap to graph transformers on LRGB.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/toenshoff/LRGB
+
+- id: classic-gnns-are-strong-baselines
+  topic: discussion
+  priority: essential
+  name: Classic GNNs are Strong Baselines
+  title: 'Classic GNNs are Strong Baselines: Reassessing GNNs for Node Classification'
+  authors: Luo et al.
+  venue: NeurIPS 2024
+  link: https://arxiv.org/abs/2406.08993
+  note: With light tuning, GCN, GAT and GraphSAGE match or beat recent graph transformers on 17 of 18 datasets.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/LUOyk1999/tunedGNN
+
+- id: oversmoothing-oversquashing-heterophily-long-range-and-more
+  topic: discussion
+  priority: essential
+  name: Oversmoothing, Oversquashing, Heterophily, Long-Range, and More
+  title: 'Oversmoothing, Oversquashing, Heterophily, Long-Range, and more: Demystifying Common Beliefs in Graph Machine Learning'
+  authors: Arnaiz-Rodriguez and Errica
+  venue: ICLR 2026
+  link: https://arxiv.org/abs/2505.15547
+  note: Lists common beliefs in the field and gives counterexamples. Read it at the end of stage 3.
+  support:
+  - label: 'Video: GLOW (37 min)'
+    url: https://www.youtube.com/watch?v=ufCbRlTCk0w
+  - label: 'Code: official'
+    url: https://github.com/AdrianArnaiz/demystifyingGraphML
+  - label: 'Notebook: sensitivity tests, by the authors'
+    url: https://github.com/AdrianArnaiz/demystifyingGraphML/blob/main/ST-SensitivityTests.ipynb
+
+- id: graph-learning-will-lose-relevance-due-to-poor-benchmarks
+  topic: discussion
+  priority: essential
+  name: Graph Learning Will Lose Relevance Due to Poor Benchmarks
+  title: 'Position: Graph Learning Will Lose Relevance Due To Poor Benchmarks'
+  authors: Bechler-Speicher et al.
+  venue: ICML 2025 (position)
+  link: https://arxiv.org/abs/2502.14546
+  note: Argues that current benchmarks misdirect the field.
+
+- id: benchmarking-graph-neural-networks
+  topic: discussion
+  priority: recommended
+  name: Benchmarking Graph Neural Networks
+  title: Benchmarking Graph Neural Networks
+  authors: Dwivedi et al.
+  venue: JMLR 2023
+  link: https://arxiv.org/abs/2003.00982
+  note: Compares models under fixed parameter budgets on medium-sized datasets.
+  support:
+  - label: 'Video: Xavier Bresson (33 min)'
+    url: https://www.youtube.com/watch?v=tuChBSo8_eg
+  - label: 'Code: official'
+    url: https://github.com/graphdeeplearning/benchmarking-gnns
+
+- id: does-gnn-pretraining-help-molecular-representation
+  topic: discussion
+  priority: recommended
+  name: Does GNN Pretraining Help Molecular Representation?
+  title: Does GNN Pretraining Help Molecular Representation?
+  authors: Sun et al.
+  venue: NeurIPS 2022
+  link: https://arxiv.org/abs/2207.06010
+  note: Finds that self-supervised pre-training often gives no statistically significant gain, and that tuning can matter more.
+
+- id: are-defenses-for-gnns-robust
+  topic: discussion
+  priority: recommended
+  name: Are Defenses for GNNs Robust?
+  title: Are Defenses for Graph Neural Networks Robust?
+  authors: Mujkanovic et al.
+  venue: NeurIPS 2022
+  link: https://arxiv.org/abs/2301.13694
+  note: Under adaptive attacks, most of the examined defences improve little over an undefended baseline.
+  support:
+  - label: 'Video: TUM-DAML (4 min)'
+    url: https://www.youtube.com/watch?v=W6gxCf07vz4
+  - label: 'Code: official'
+    url: https://github.com/LoadingByte/are-gnn-defenses-robust
+  - label: 'Notebook: demo, by the authors'
+    url: https://github.com/LoadingByte/are-gnn-defenses-robust/blob/master/notebooks/demo.ipynb
+
+- id: gnns-use-graphs-when-they-shouldn-t
+  topic: discussion
+  priority: recommended
+  name: GNNs Use Graphs When They Shouldn't
+  title: Graph Neural Networks Use Graphs When They Shouldn't
+  authors: Bechler-Speicher et al.
+  venue: ICML 2024
+  link: https://arxiv.org/abs/2309.04332
+  note: Shows that GNNs can overfit to graph structure that carries no signal.
+  support:
+  - label: 'Video: Maya Bechler-Speicher (45 min)'
+    url: https://www.youtube.com/watch?v=ZJ_egRO8Dcs
+
+- id: future-directions-in-the-theory-of-graph-ml
+  topic: discussion
+  priority: recommended
+  name: Future Directions in the Theory of Graph ML
+  title: Future Directions in the Theory of Graph Machine Learning
+  authors: Morris et al.
+  venue: ICML 2024 (position)
+  link: https://arxiv.org/abs/2402.02287
+  note: Argues that theory should move beyond 1-WL towards optimisation and generalisation.
+
+- id: message-passing-all-the-way-up
+  topic: discussion
+  priority: optional
+  name: Message Passing All the Way Up
+  title: Message passing all the way up
+  authors: Veličković
+  venue: ICLR Workshop 2022
+  link: https://arxiv.org/abs/2202.11097
+  note: Argues that most methods "beyond message passing" are still message passing on a modified graph.

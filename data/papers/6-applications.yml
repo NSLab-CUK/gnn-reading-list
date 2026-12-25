@@ -1,0 +1,698 @@
+# Papers for the stage "Applications". Copy a block to add a paper; the README explains each field.
+# priority: essential, recommended or optional. topic: an id from data/topics.yml.
+
+- id: neural-graph-fingerprints
+  topic: molecules
+  priority: essential
+  name: Neural Graph Fingerprints
+  title: Convolutional Networks on Graphs for Learning Molecular Fingerprints
+  authors: Duvenaud et al.
+  venue: NeurIPS 2015
+  link: https://arxiv.org/abs/1509.09292
+  note: Replaces fixed circular fingerprints with learned ones. The starting point for molecular GNNs.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/HIPS/neural-fingerprint
+  - label: 'Notebook: graph convolutions in DeepChem'
+    url: https://colab.research.google.com/github/deepchem/deepchem/blob/master/examples/tutorials/Introduction_to_Graph_Convolutions.ipynb
+
+- id: moleculenet
+  topic: molecules
+  priority: essential
+  name: MoleculeNet
+  title: 'MoleculeNet: A Benchmark for Molecular Machine Learning'
+  authors: Wu et al.
+  venue: Chem. Sci. 2018
+  link: https://arxiv.org/abs/1703.00564
+  note: The standard property-prediction benchmark. Learn its splits and metrics.
+  support:
+  - label: 'Video: DeepChem (14 min)'
+    url: https://www.youtube.com/watch?v=8l-5dxqpI0Y
+  - label: 'Code: official (DeepChem)'
+    url: https://github.com/deepchem/deepchem
+  - label: 'Notebook: introduction to MoleculeNet'
+    url: https://colab.research.google.com/github/deepchem/deepchem/blob/master/examples/tutorials/An_Introduction_To_MoleculeNet.ipynb
+
+- id: d-mpnn
+  topic: molecules
+  priority: essential
+  name: D-MPNN (Chemprop)
+  title: Analyzing Learned Molecular Representations for Property Prediction
+  authors: Yang et al.
+  venue: J. Chem. Inf. Model. 2019
+  link: https://arxiv.org/abs/1904.01561
+  note: Passes messages along directed bonds, evaluated on public and industrial datasets.
+  support:
+  - label: 'Video: nanohubtechtalks (56 min)'
+    url: https://www.youtube.com/watch?v=TeOl5E8Wo2M
+  - label: 'Code: official (Chemprop)'
+    url: https://github.com/chemprop/chemprop
+  - label: 'Notebook: training a model'
+    url: https://colab.research.google.com/github/chemprop/chemprop/blob/main/examples/training.ipynb
+
+- id: egnn
+  topic: molecules
+  priority: essential
+  name: EGNN
+  title: E(n) Equivariant Graph Neural Networks
+  authors: Satorras et al.
+  venue: ICML 2021
+  link: https://arxiv.org/abs/2102.09844
+  note: Simple E(n)-equivariant layer that updates coordinates without higher-order tensors.
+  support:
+  - label: 'Video: PEDDI SAI VIVEK (71 min)'
+    url: https://www.youtube.com/watch?v=QC3LkKm8jL8
+  - label: 'Code: official'
+    url: https://github.com/vgsatorras/egnn
+  - label: 'Notebook: Geometric GNNs 101'
+    url: https://colab.research.google.com/github/chaitjo/geometric-gnn-dojo/blob/main/geometric_gnn_101.ipynb
+
+- id: a-deep-learning-approach-to-antibiotic-discovery
+  topic: molecules
+  priority: essential
+  name: A Deep Learning Approach to Antibiotic Discovery
+  title: A Deep Learning Approach to Antibiotic Discovery
+  authors: Stokes et al.
+  venue: Cell 2020
+  link: https://doi.org/10.1016/j.cell.2020.01.021
+  note: A D-MPNN screen that led to the experimentally tested compound halicin.
+  support:
+  - label: 'Video: Seyone Chithrananda (11 min)'
+    url: https://www.youtube.com/watch?v=DER6xWU0BOE
+  - label: 'Video: BioTeam, LLC (28 min)'
+    url: https://www.youtube.com/watch?v=WSj5DJUZ2Ug
+  - label: 'Code: Chemprop, the model used'
+    url: https://github.com/chemprop/chemprop
+
+- id: schnet
+  topic: molecules
+  priority: recommended
+  name: SchNet
+  title: 'SchNet: A continuous-filter convolutional neural network for modeling quantum interactions'
+  authors: Schütt et al.
+  venue: NeurIPS 2017
+  link: https://arxiv.org/abs/1706.08566
+  note: Continuous-filter convolutions on interatomic distances for 3D molecules.
+  support:
+  - label: 'Video: BIMSA (49 min)'
+    url: https://www.youtube.com/watch?v=hzceG32Dm6U
+  - label: 'Code: official (SchNetPack)'
+    url: https://github.com/atomistic-machine-learning/schnetpack
+  - label: 'Notebook: training on QM9'
+    url: https://github.com/atomistic-machine-learning/schnetpack/blob/master/examples/tutorials/tutorial_02_qm9.ipynb
+
+- id: dimenet
+  topic: molecules
+  priority: recommended
+  name: DimeNet
+  title: Directional Message Passing for Molecular Graphs
+  authors: Gasteiger et al.
+  venue: ICLR 2020
+  link: https://arxiv.org/abs/2003.03123
+  note: Adds bond angles by passing messages between directed edges.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/gasteigerjo/dimenet
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/qm9_pretrained_dimenet.py
+
+- id: a-hitchhiker-s-guide-to-geometric-gnns-for-3d-atomic-systems
+  topic: molecules
+  priority: recommended
+  name: A Hitchhiker's Guide to Geometric GNNs for 3D Atomic Systems
+  title: A Hitchhiker's Guide to Geometric GNNs for 3D Atomic Systems
+  authors: Duval et al.
+  venue: arXiv 2023
+  link: https://arxiv.org/abs/2312.07511
+  note: Tutorial survey of invariant, equivariant and unconstrained models.
+  support:
+  - label: 'Video: Hannes Stärk (81 min)'
+    url: https://www.youtube.com/watch?v=PSn6gNsTZKY
+  - label: 'Code: list of models and libraries, by the authors'
+    url: https://github.com/AlexDuvalinho/geometric-gnns
+  - label: 'Notebook: Geometric GNNs 101'
+    url: https://colab.research.google.com/github/chaitjo/geometric-gnn-dojo/blob/main/geometric_gnn_101.ipynb
+
+- id: grover
+  topic: molecules
+  priority: recommended
+  name: GROVER
+  title: Self-Supervised Graph Transformer on Large-Scale Molecular Data
+  authors: Rong et al.
+  venue: NeurIPS 2020
+  link: https://arxiv.org/abs/2007.02835
+  note: Self-supervised graph transformer trained on about 10 million molecules.
+  support:
+  - label: 'Video: nPlan (54 min)'
+    url: https://www.youtube.com/watch?v=btxaYQViOS8
+  - label: 'Code: official'
+    url: https://github.com/tencent-ailab/grover
+
+- id: decagon
+  topic: molecules
+  priority: recommended
+  name: Decagon
+  title: Modeling polypharmacy side effects with graph convolutional networks
+  authors: Zitnik et al.
+  venue: Bioinformatics 2018
+  link: https://arxiv.org/abs/1802.00543
+  note: Predicts polypharmacy side effects on a protein–drug graph.
+  support:
+  - label: 'Video: ISCB (24 min)'
+    url: https://www.youtube.com/watch?v=B5j9AqzKGGM
+  - label: 'Code: official'
+    url: https://github.com/mims-harvard/decagon
+
+- id: gearnet
+  topic: molecules
+  priority: recommended
+  name: GearNet
+  title: Protein Representation Learning by Geometric Structure Pretraining
+  authors: Zhang et al.
+  venue: ICLR 2023
+  link: https://arxiv.org/abs/2203.06125
+  note: Pre-trains protein encoders on 3D structure.
+  support:
+  - label: 'Video: Valence Labs (53 min)'
+    url: https://www.youtube.com/watch?v=N99M9_YF9vA
+  - label: 'Code: official'
+    url: https://github.com/DeepGraphLearning/GearNet
+
+- id: alphafold-2
+  topic: molecules
+  priority: recommended
+  name: AlphaFold 2
+  title: Highly accurate protein structure prediction with AlphaFold
+  authors: Jumper et al.
+  venue: Nature 2021
+  link: https://doi.org/10.1038/s41586-021-03819-2
+  note: Not a plain GNN, but the paper frames structure prediction as graph inference over residues.
+  support:
+  - label: 'Video: MRC Laboratory of Molecular Biology (59 min)'
+    url: https://www.youtube.com/watch?v=jTO6odQNp90
+  - label: 'Video: heidelberg.ai (53 min)'
+    url: https://www.youtube.com/watch?v=tTN0MM2CQLU
+  - label: 'Code: official'
+    url: https://github.com/google-deepmind/alphafold
+  - label: 'Notebook: ColabFold'
+    url: https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/AlphaFold2.ipynb
+
+- id: diffdock
+  topic: molecules
+  priority: optional
+  name: DiffDock
+  title: 'DiffDock: Diffusion Steps, Twists, and Turns for Molecular Docking'
+  authors: Corso et al.
+  venue: ICLR 2023
+  link: https://arxiv.org/abs/2210.01776
+  note: Treats docking as diffusion over ligand translation, rotation and torsion.
+  support:
+  - label: 'Video: Valence Labs (57 min)'
+    url: https://www.youtube.com/watch?v=gAmTGw601dA
+  - label: 'Code: official'
+    url: https://github.com/gcorso/DiffDock
+  - label: 'Notebook: DiffDock, by Brian Naughton'
+    url: https://colab.research.google.com/github/hgbrian/biocolabs/blob/main/DiffDock.ipynb
+
+- id: targetdiff
+  topic: molecules
+  priority: optional
+  name: TargetDiff
+  title: 3D Equivariant Diffusion for Target-Aware Molecule Generation and Affinity Prediction
+  authors: Guan et al.
+  venue: ICLR 2023
+  link: https://arxiv.org/abs/2303.03543
+  note: Equivariant diffusion that generates ligands inside a protein pocket.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/guanjq/targetdiff
+
+- id: predicting-organic-reaction-outcomes-with-wl-networks
+  topic: chemical-processes
+  priority: essential
+  name: Predicting Organic Reaction Outcomes with WL Networks
+  title: Predicting Organic Reaction Outcomes with Weisfeiler-Lehman Network
+  authors: Jin et al.
+  venue: NeurIPS 2017
+  link: https://arxiv.org/abs/1709.04555
+  note: Finds reaction centres with a graph network, then ranks candidate products.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/wengong-jin/nips17-rexgen
+
+- id: a-graph-convolutional-model-for-chemical-reactivity
+  topic: chemical-processes
+  priority: essential
+  name: A Graph-Convolutional Model for Chemical Reactivity
+  title: A graph-convolutional neural network model for the prediction of chemical reactivity
+  authors: Coley et al.
+  venue: Chem. Sci. 2019
+  link: https://doi.org/10.1039/C8SC04228D
+  note: Predicts the products of organic reactions from the reactants' molecular graphs.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/connorcoley/rexgen_direct
+  - label: 'Notebook: evaluation and examples'
+    url: https://github.com/connorcoley/rexgen_direct/blob/master/notebooks/Evaluation%20and%20Examples.ipynb
+
+- id: flowsheet-generation-with-hierarchical-rl-and-gnns
+  topic: chemical-processes
+  priority: essential
+  name: Flowsheet Generation with Hierarchical RL and GNNs
+  title: Flowsheet generation through hierarchical reinforcement learning and graph neural networks
+  authors: Stops et al.
+  venue: AIChE J. 2023
+  link: https://doi.org/10.1002/aic.17938
+  note: Represents a process flowsheet as a graph and builds it step by step with an agent.
+
+- id: uncertainty-aware-prediction-of-reaction-yields
+  topic: chemical-processes
+  priority: recommended
+  name: Uncertainty-Aware Prediction of Reaction Yields
+  title: Uncertainty-aware prediction of chemical reaction yields with graph neural networks
+  authors: Kwon et al.
+  venue: J. Cheminform. 2022
+  link: https://doi.org/10.1186/s13321-021-00579-z
+  note: Predicts reaction yield together with an uncertainty estimate.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/seokhokang/reaction_yield_nn
+
+- id: gnns-for-prediction-of-fuel-ignition-quality
+  topic: chemical-processes
+  priority: recommended
+  name: GNNs for Prediction of Fuel Ignition Quality
+  title: Graph Neural Networks for Prediction of Fuel Ignition Quality
+  authors: Schweidtmann et al.
+  venue: Energy & Fuels 2020
+  link: https://doi.org/10.1021/acs.energyfuels.0c01533
+  note: An accessible case study of property prediction in chemical engineering.
+  support:
+  - label: 'Video: Process Intelligence Research (17 min)'
+    url: https://www.youtube.com/watch?v=vH-K1kxUFAQ
+  - label: 'Code: official'
+    url: https://git.rwth-aachen.de/avt-svt/public/graph_neural_network_for_fuel_ignition_quality
+
+- id: process-topology-convolutional-network
+  topic: chemical-processes
+  priority: recommended
+  name: Process Topology Convolutional Network
+  title: Process topology convolutional network model for chemical process fault diagnosis
+  authors: Wu and Zhao
+  venue: Process Saf. Environ. Prot. 2021
+  link: https://doi.org/10.1016/j.psep.2021.03.052
+  note: Uses the topology of a chemical plant as the graph for fault diagnosis.
+
+- id: graph-attention-with-granger-causality-map
+  topic: chemical-processes
+  priority: recommended
+  name: Graph Attention with Granger Causality Map
+  title: Graph attention network with Granger causality map for fault detection and root cause diagnosis
+  authors: Liu and Jafarpour
+  venue: Comput. Chem. Eng. 2024
+  link: https://doi.org/10.1016/j.compchemeng.2023.108453
+  note: Combines graph attention with a causality map for fault detection and root-cause diagnosis.
+
+- id: gnns-and-explainability-in-process-fault-diagnosis
+  topic: chemical-processes
+  priority: recommended
+  name: GNNs and Explainability in Process Fault Diagnosis
+  title: 'Explainable Neural Network meets Graph Neural Network: Recent advances in process fault detection and diagnosis'
+  authors: Liu et al.
+  venue: Comput. Chem. Eng. 2026
+  link: https://doi.org/10.1016/j.compchemeng.2025.109528
+  note: Recent review of graph and explainable networks for process monitoring.
+
+- id: physical-pooling-functions
+  topic: chemical-processes
+  priority: optional
+  name: Physical Pooling Functions
+  title: Physical Pooling Functions in Graph Neural Networks for Molecular Property Prediction
+  authors: Schweidtmann et al.
+  venue: Comput. Chem. Eng. 2023
+  link: https://arxiv.org/abs/2207.13779
+  note: Matches the readout function to whether a property grows with molecule size.
+  support:
+  - label: 'Code: official'
+    url: https://git.rwth-aachen.de/avt-svt/public/graph_neural_network_for_fuel_ignition_quality
+
+- id: interaction-networks
+  topic: physics
+  priority: essential
+  name: Interaction Networks
+  title: Interaction Networks for Learning about Objects, Relations and Physics
+  authors: Battaglia et al.
+  venue: NeurIPS 2016
+  link: https://arxiv.org/abs/1612.00222
+  note: Learns object and relation dynamics; the origin of GNN simulators.
+  support:
+  - label: 'Notebook: physics demo, DeepMind Graph Nets'
+    url: https://colab.research.google.com/github/google-deepmind/graph_nets/blob/master/graph_nets/demos/physics.ipynb
+
+- id: gns
+  topic: physics
+  priority: essential
+  name: GNS (Learning to Simulate Complex Physics)
+  title: Learning to Simulate Complex Physics with Graph Networks
+  authors: Sanchez-Gonzalez et al.
+  venue: ICML 2020
+  link: https://arxiv.org/abs/2002.09405
+  note: Simulates fluids, rigid solids and deformable materials as particle graphs.
+  support:
+  - label: 'Video: AISC (54 min)'
+    url: https://www.youtube.com/watch?v=8v27_jzNynM
+  - label: 'Code: official'
+    url: https://github.com/google-deepmind/deepmind-research/tree/master/learning_to_simulate
+  - label: 'Code: PyTorch version'
+    url: https://github.com/geoelements/gns
+
+- id: meshgraphnets
+  topic: physics
+  priority: essential
+  name: MeshGraphNets
+  title: Learning Mesh-Based Simulation with Graph Networks
+  authors: Pfaff et al.
+  venue: ICLR 2021
+  link: https://arxiv.org/abs/2010.03409
+  note: Learns simulation on meshes with adaptive resolution.
+  support:
+  - label: 'Video: AISC (64 min)'
+    url: https://www.youtube.com/watch?v=fLo39PSLvsw
+  - label: 'Code: official'
+    url: https://github.com/google-deepmind/deepmind-research/tree/master/meshgraphnets
+  - label: 'Code: PyTorch version'
+    url: https://github.com/echowve/meshGraphNets_pytorch
+
+- id: cgcnn
+  topic: physics
+  priority: essential
+  name: CGCNN
+  title: Crystal Graph Convolutional Neural Networks for an Accurate and Interpretable Prediction of Material Properties
+  authors: Xie and Grossman
+  venue: Phys. Rev. Lett. 2018
+  link: https://arxiv.org/abs/1710.10324
+  note: Represents a crystal as a multigraph to predict material properties.
+  support:
+  - label: 'Video: Kaai Kauwe (12 min)'
+    url: https://www.youtube.com/watch?v=YGwlE2INwqI
+  - label: 'Code: official'
+    url: https://github.com/txie-93/cgcnn
+
+- id: discovering-symbolic-models-with-inductive-biases
+  topic: physics
+  priority: recommended
+  name: Discovering Symbolic Models with Inductive Biases
+  title: Discovering Symbolic Models from Deep Learning with Inductive Biases
+  authors: Cranmer et al.
+  venue: NeurIPS 2020
+  link: https://arxiv.org/abs/2006.11287
+  note: Extracts explicit equations from trained GNN messages.
+  support:
+  - label: 'Video: Yannic Kilcher (46 min)'
+    url: https://www.youtube.com/watch?v=LMb5tvW-UoQ
+  - label: 'Code: official'
+    url: https://github.com/MilesCranmer/symbolic_deep_learning
+  - label: 'Notebook: demo, by the authors'
+    url: https://colab.research.google.com/github/MilesCranmer/symbolic_deep_learning/blob/master/GN_Demo_Colab.ipynb
+
+- id: graphcast
+  topic: physics
+  priority: recommended
+  name: GraphCast
+  title: 'GraphCast: Learning skillful medium-range global weather forecasting'
+  authors: Lam et al.
+  venue: Science 2023
+  link: https://arxiv.org/abs/2212.12794
+  note: Mesh-based GNN for medium-range global weather forecasting.
+  support:
+  - label: 'Video: Greg Bronevetsky (59 min)'
+    url: https://www.youtube.com/watch?v=PD1v5PCJs_o
+  - label: 'Code: official'
+    url: https://github.com/google-deepmind/weathernext
+  - label: 'Notebook: GraphCast demo'
+    url: https://colab.research.google.com/github/google-deepmind/weathernext/blob/main/docs/weathernext1_graph/graphcast_demo.ipynb
+
+- id: nequip
+  topic: physics
+  priority: recommended
+  name: NequIP
+  title: E(3)-Equivariant Graph Neural Networks for Data-Efficient and Accurate Interatomic Potentials
+  authors: Batzner et al.
+  venue: Nat. Commun. 2022
+  link: https://arxiv.org/abs/2101.03164
+  note: E(3)-equivariant interatomic potential that needs comparatively little training data.
+  support:
+  - label: 'Video: ChemToML (33 min)'
+    url: https://www.youtube.com/watch?v=IzSN1us8Jg0
+  - label: 'Code: official'
+    url: https://github.com/mir-group/nequip
+  - label: 'Notebook: NequIP tutorial'
+    url: https://colab.research.google.com/github/mir-group/nequip-tutorial/blob/main/NequIP_Tutorial.ipynb
+
+- id: open-catalyst-2020
+  topic: physics
+  priority: recommended
+  name: Open Catalyst 2020
+  title: The Open Catalyst 2020 (OC20) Dataset and Community Challenges
+  authors: Chanussot et al.
+  venue: ACS Catal. 2021
+  link: https://arxiv.org/abs/2010.09990
+  note: Large DFT dataset and tasks for catalyst discovery.
+  support:
+  - label: 'Code: official (fairchem)'
+    url: https://github.com/facebookresearch/fairchem
+
+- id: mace
+  topic: physics
+  priority: optional
+  name: MACE
+  title: 'MACE: Higher Order Equivariant Message Passing Neural Networks for Fast and Accurate Force Fields'
+  authors: Batatia et al.
+  venue: NeurIPS 2022
+  link: https://arxiv.org/abs/2206.07697
+  note: Uses higher-order equivariant messages, so that two layers are enough.
+  support:
+  - label: 'Video: Hannes Stärk (83 min)'
+    url: https://www.youtube.com/watch?v=5lpvOKR2UMw
+  - label: 'Code: official'
+    url: https://github.com/ACEsuit/mace
+  - label: 'Notebook: MACE in practice'
+    url: https://colab.research.google.com/github/ACEsuit/mace-tutorials/blob/main/T01_MACE_Practice_I.ipynb
+  - label: 'Notebook: MACE theory'
+    url: https://colab.research.google.com/github/ACEsuit/mace-tutorials/blob/main/T03_MACE_Theory.ipynb
+
+- id: gnome
+  topic: physics
+  priority: optional
+  name: GNoME
+  title: Scaling deep learning for materials discovery
+  authors: Merchant et al.
+  venue: Nature 2023
+  link: https://doi.org/10.1038/s41586-023-06735-9
+  note: Scales GNNs and active learning to search for stable crystals.
+  support:
+  - label: 'Video: Triet Ho (15 min)'
+    url: https://www.youtube.com/watch?v=_aN3xZ59Ihw
+  - label: 'Code: official'
+    url: https://github.com/google-deepmind/materials_discovery
+  - label: 'Notebook: exploring chemical systems'
+    url: https://colab.research.google.com/github/google-deepmind/materials_discovery/blob/main/notebooks/Exploring_Chemical_Systems.ipynb
+
+- id: birds-of-a-feather
+  topic: social-networks
+  priority: essential
+  name: Birds of a Feather
+  title: 'Birds of a Feather: Homophily in Social Networks'
+  authors: McPherson et al.
+  venue: Annu. Rev. Sociol. 2001
+  link: https://doi.org/10.1146/annurev.soc.27.1.415
+  note: The sociological source of the homophily assumption behind most GNNs.
+  support:
+  - label: 'Video: CSI Via Appia (13 min)'
+    url: https://www.youtube.com/watch?v=yZf6LGGA8MU
+
+- id: deepinf
+  topic: social-networks
+  priority: essential
+  name: DeepInf
+  title: 'DeepInf: Social Influence Prediction with Deep Learning'
+  authors: Qiu et al.
+  venue: KDD 2018
+  link: https://arxiv.org/abs/1807.05560
+  note: Predicts social influence from a user's sampled local network.
+  support:
+  - label: 'Video: KDD2018 video (2 min)'
+    url: https://www.youtube.com/watch?v=e2CyvP5rl_c
+  - label: 'Code: official'
+    url: https://github.com/xptree/DeepInf
+
+- id: bi-gcn
+  topic: social-networks
+  priority: essential
+  name: Bi-GCN
+  title: Rumor Detection on Social Media with Bi-Directional Graph Convolutional Networks
+  authors: Bian et al.
+  venue: AAAI 2020
+  link: https://arxiv.org/abs/2001.06362
+  note: Detects rumours from top-down propagation and bottom-up dispersion.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/TianBian95/BiGCN
+
+- id: graphrec
+  topic: social-networks
+  priority: recommended
+  name: GraphRec
+  title: Graph Neural Networks for Social Recommendation
+  authors: Fan et al.
+  venue: WWW 2019
+  link: https://arxiv.org/abs/1902.07243
+  note: Combines the user–item graph with the social graph for recommendation.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/wenqifan03/GraphRec-WWW19
+
+- id: fake-news-detection-using-geometric-deep-learning
+  topic: social-networks
+  priority: recommended
+  name: Fake News Detection Using Geometric Deep Learning
+  title: Fake News Detection on Social Media using Geometric Deep Learning
+  authors: Monti et al.
+  venue: arXiv 2019
+  link: https://arxiv.org/abs/1902.06673
+  note: Classifies news from its propagation pattern on Twitter.
+  support:
+  - label: 'Code: GNN-FakeNews benchmark'
+    url: https://github.com/safe-graph/GNN-FakeNews
+
+- id: elliptic-anti-money-laundering-in-bitcoin
+  topic: fraud-detection
+  priority: essential
+  name: 'Elliptic: Anti-Money Laundering in Bitcoin'
+  title: 'Anti-Money Laundering in Bitcoin: Experimenting with Graph Convolutional Networks for Financial Forensics'
+  authors: Weber et al.
+  venue: KDD Workshop 2019
+  link: https://arxiv.org/abs/1908.02591
+  note: Introduces the Elliptic dataset, where random forests outperform a plain GCN.
+  support:
+  - label: 'Video: Mark Weber (18 min)'
+    url: https://www.youtube.com/watch?v=HtJeXPr_PBY
+  - label: 'Dataset: loader in PyG'
+    url: https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.datasets.EllipticBitcoinDataset.html
+    icon: benchmark
+
+- id: care-gnn
+  topic: fraud-detection
+  priority: essential
+  name: CARE-GNN
+  title: Enhancing Graph Neural Network-based Fraud Detectors against Camouflaged Fraudsters
+  authors: Dou et al.
+  venue: CIKM 2020
+  link: https://arxiv.org/abs/2008.08692
+  note: Selects neighbours with reinforcement learning to resist camouflaged fraudsters.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/YingtongDou/CARE-GNN
+  - label: 'Code: DGL example'
+    url: https://github.com/dmlc/dgl/tree/master/examples/pytorch/caregnn
+
+- id: gadbench
+  topic: fraud-detection
+  priority: essential
+  name: GADBench
+  title: 'GADBench: Revisiting and Benchmarking Supervised Graph Anomaly Detection'
+  authors: Tang et al.
+  venue: NeurIPS 2023
+  link: https://arxiv.org/abs/2306.12251
+  note: Finds that tree ensembles with simple neighbour aggregation beat many specialised GNNs.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/squareRoot3/GADBench
+
+- id: gem
+  topic: fraud-detection
+  priority: recommended
+  name: GEM
+  title: Heterogeneous Graph Neural Networks for Malicious Account Detection
+  authors: Liu et al.
+  venue: CIKM 2018
+  link: https://arxiv.org/abs/2002.12307
+  note: Heterogeneous GNN for malicious accounts, developed at Alipay.
+  support:
+  - label: 'Code: DGFraud toolbox'
+    url: https://github.com/safe-graph/DGFraud
+
+- id: pc-gnn
+  topic: fraud-detection
+  priority: recommended
+  name: PC-GNN
+  title: 'Pick and Choose: A GNN-based Imbalanced Learning Approach for Fraud Detection'
+  authors: Liu et al.
+  venue: WWW 2021
+  link: https://doi.org/10.1145/3442381.3449989
+  note: Balances classes by choosing which nodes and neighbours to sample.
+  support:
+  - label: 'Video: VideoLecturesChannel (15 min)'
+    url: https://www.youtube.com/watch?v=jdLszHi-3Jo
+  - label: 'Code: official'
+    url: https://github.com/PonderLY/PC-GNN
+
+- id: bwgnn
+  topic: fraud-detection
+  priority: recommended
+  name: BWGNN
+  title: Rethinking Graph Neural Networks for Anomaly Detection
+  authors: Tang et al.
+  venue: ICML 2022
+  link: https://arxiv.org/abs/2205.15508
+  note: Links anomalies to a shift of spectral energy towards high frequencies.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/squareRoot3/Rethinking-Anomaly-Detection
+
+- id: pinsage
+  topic: recommendation
+  priority: essential
+  name: PinSage
+  title: Graph Convolutional Neural Networks for Web-Scale Recommender Systems
+  authors: Ying et al.
+  venue: KDD 2018
+  link: https://arxiv.org/abs/1806.01973
+  note: Random-walk sampling that brought graph convolution to Pinterest scale.
+  support:
+  - label: 'Video: The AI Epiphany (51 min)'
+    url: https://www.youtube.com/watch?v=ed0NJdqwEyg
+  - label: 'Code: DGL example'
+    url: https://github.com/dmlc/dgl/tree/master/examples/pytorch/pinsage
+
+- id: lightgcn
+  topic: recommendation
+  priority: essential
+  name: LightGCN
+  title: 'LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation'
+  authors: He et al.
+  venue: SIGIR 2020
+  link: https://arxiv.org/abs/2002.02126
+  note: Removes feature transforms and nonlinearities from NGCF and improves on it.
+  support:
+  - label: 'Code: official (PyTorch)'
+    url: https://github.com/gusye1234/LightGCN-PyTorch
+  - label: 'Code: PyG example'
+    url: https://github.com/pyg-team/pytorch_geometric/blob/master/examples/lightgcn.py
+
+- id: ngcf
+  topic: recommendation
+  priority: recommended
+  name: NGCF
+  title: Neural Graph Collaborative Filtering
+  authors: Wang et al.
+  venue: SIGIR 2019
+  link: https://arxiv.org/abs/1905.08108
+  note: Propagates collaborative signals over the user–item graph.
+  support:
+  - label: 'Video: 딥러닝논문읽기모임 (30 min)'
+    url: https://www.youtube.com/watch?v=ce0LrvVblCU
+  - label: 'Code: official'
+    url: https://github.com/xiangwang1223/neural_graph_collaborative_filtering
+  - label: 'Code: PyTorch version'
+    url: https://github.com/huangtinglin/NGCF-PyTorch
