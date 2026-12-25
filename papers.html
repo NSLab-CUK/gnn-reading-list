@@ -18,11 +18,21 @@
     <section class="wrap">
       <h1>Reading list</h1>
       <p>Each paper has a priority within its topic. It says how much a beginner needs the paper, not how good the paper is.</p>
+      <div class="progress">
+        <div class="progress-top">
+          <p id="progress-text" aria-live="polite"></p>
+          <button type="button" id="import">Import</button>
+          <button type="button" id="export">Export</button>
+          <input id="import-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <progress id="progress-bar" value="0" max="1" aria-labelledby="progress-text"></progress>
+        <p id="progress-note" class="hint" role="status">Saved in this browser only. Export a file to keep a copy or to continue on another device.</p>
+      </div>
       <div id="filters">
         <div class="priorities" role="group" aria-label="Filter by priority">
-          <button type="button" data-priority="essential"><span class="priority essential">Essential</span><b></b><span>Read these first. The rest of the topic builds on them.</span></button>
-          <button type="button" data-priority="recommended"><span class="priority recommended">Recommended</span><b></b><span>Read these when you work on the topic.</span></button>
-          <button type="button" data-priority="optional"><span class="priority optional">Optional</span><b></b><span>Extra depth. Safe to skip at the start.</span></button>
+          <button type="button" data-priority="essential"><span class="priority essential">Essential</span><b></b><progress value="0" max="1" aria-label="Essential papers read"></progress><span>Read these first. The rest of the topic builds on them.</span></button>
+          <button type="button" data-priority="recommended"><span class="priority recommended">Recommended</span><b></b><progress value="0" max="1" aria-label="Recommended papers read"></progress><span>Read these when you work on the topic.</span></button>
+          <button type="button" data-priority="optional"><span class="priority optional">Optional</span><b></b><progress value="0" max="1" aria-label="Optional papers read"></progress><span>Read these to explore the topic in more depth.</span></button>
         </div>
         <div class="filters">
           <input id="search" type="search" placeholder="Search title, author, venue or note" aria-label="Search papers">

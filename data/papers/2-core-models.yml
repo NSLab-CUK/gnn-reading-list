@@ -1,4 +1,4 @@
-# Papers for the stage "Core models". Copy a block to add a paper; the README explains each field.
+# Papers for the stage "Core models". Copy a block to add a paper; development.md explains each field.
 # priority: essential, recommended or optional. topic: an id from data/topics.yml.
 
 - id: deepwalk

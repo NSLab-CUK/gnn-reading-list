@@ -1,7 +1,7 @@
 // Reading list: search, filters and progress. Content: data/topics.yml and data/papers/
 
 import { $, $$, escapeHtml, link, linkItems, loadLibrary, startPage } from './common.js';
-import { isRead, setRead } from './progress.js';
+import { exportText, importText, isRead, setRead } from './progress.js';
 
 const RANK = { essential: 1, recommended: 2, optional: 3 };
 const LABEL = { essential: 'Essential', recommended: 'Recommended', optional: 'Optional' };
@@ -61,11 +61,6 @@ function drawList({ stages, papers, topicById }) {
       <ul>${stage.topics.map((topic) => `<li><a href="#${topic.id}">${escapeHtml(topic.name)}</a></li>`).join('')}</ul>
     </li>`).join('')}</ul>`;
 
-  for (const priority of Object.keys(LABEL)) {
-    const count = papers.filter((paper) => paper.priority === priority).length;
-    $(`[data-priority="${priority}"] b`).textContent = `${count} papers`;
-  }
-
   $('#topic-jump').insertAdjacentHTML('beforeend', stages.map((stage) => `
     <optgroup label="${escapeHtml(stage.name)}">
       ${stage.topics.map((topic) => `<option value="${topic.id}">${escapeHtml(topic.name)}</option>`).join('')}
@@ -92,6 +87,29 @@ function matches(paper, topic) {
   return filters.text.toLowerCase().split(/\s+/).every((word) => text.includes(word));
 }
 
+function showProgress(papers) {
+  const count = (list) => ({ done: list.filter((paper) => isRead(paper.id)).length, all: list.length });
+  const fill = (bar, { done, all }) => Object.assign(bar, { max: all, value: done });
+
+  const total = count(papers);
+  $('#progress-text').innerHTML = `<b>${total.done} of ${total.all}</b> papers read (${Math.floor((100 * total.done) / total.all)}%)`;
+  fill($('#progress-bar'), total);
+  $('#export').disabled = total.done === 0;
+
+  for (const priority of Object.keys(LABEL)) {
+    const part = count(papers.filter((paper) => paper.priority === priority));
+    const button = $(`button[data-priority="${priority}"]`);
+    button.querySelector('b').textContent = `${part.done} of ${part.all} read`;
+    fill(button.querySelector('progress'), part);
+  }
+}
+
+function download(name, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  Object.assign(document.createElement('a'), { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function applyFilters(library) {
   let shown = 0;
   for (const row of $$('[data-paper]')) {
@@ -109,9 +127,9 @@ function applyFilters(library) {
   for (const button of $$('[data-priority]')) button.setAttribute('aria-pressed', button.dataset.priority === filters.priority);
   $('#unread').setAttribute('aria-pressed', filters.unread);
 
-  const done = library.papers.filter((paper) => isRead(paper.id)).length;
+  showProgress(library.papers);
   $('#count').textContent = shown
-    ? `Showing ${shown} of ${library.papers.length} entries. You have read ${done}. Progress is kept in this browser only.`
+    ? `Showing ${shown} of ${library.papers.length} papers.`
     : 'Nothing matches. Clear the search or choose All.';
 }
 
@@ -154,6 +172,23 @@ startPage(async () => {
   });
   $('#paper-list').addEventListener('change', (event) => {
     setRead(event.target.closest('[data-paper]').dataset.paper, event.target.checked);
+    applyFilters(library);
+  });
+  $('#export').addEventListener('click', () => {
+    download(`gnn-reading-list-${new Date().toISOString().slice(0, 10)}.json`, exportText(library.papers));
+    $('#progress-note').textContent = 'Exported. Use Import to load this file in another browser.';
+  });
+  $('#import').addEventListener('click', () => $('#import-file').click());
+  $('#import-file').addEventListener('change', async (event) => {
+    const [file] = event.target.files;
+    if (!file) return;
+    try {
+      const { added, already, unknown } = importText(await file.text(), library.papers);
+      $('#progress-note').textContent = `Imported. Newly marked as read: ${added}. Already marked: ${already}.${unknown ? ` Not in this list: ${unknown}.` : ''}`;
+    } catch (error) {
+      $('#progress-note').textContent = error.message;
+    }
+    event.target.value = ''; // so that the same file can be chosen again
     applyFilters(library);
   });
   // The table of contents only moves the page, so the chosen filters stay on.

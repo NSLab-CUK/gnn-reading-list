@@ -1,94 +1,42 @@
 # GNN Reading List
 
-A website for people who are starting graph neural networks: a topic map, basic concepts, an annotated reading list, debates and course material.
+A guided reading list for graph neural networks (GNNs), from your first graph to current research. It is made by the [Network Science Lab (NSLab)](https://nslab-cuk.github.io/) at The Catholic University of Korea.
 
-There is no build step. The pages are plain HTML, and all content is in YAML files under `data/`. Edit a file, push, and the site updates.
+### [Open the website](https://nslab-cuk.github.io/gnn-reading-list/)
 
-## Publish on GitHub Pages
+[![The roadmap: topics from orientation to applications, joined by lines that show what to learn first](assets/images/preview.png)](https://nslab-cuk.github.io/gnn-reading-list/)
 
-1. Create a repository on GitHub and push these files to the `main` branch. Keep the hidden files `.nojekyll` and `.github`.
-2. Open **Settings → Pages**. Under **Source**, choose **Deploy from a branch**, then `main` and `/ (root)`.
-3. Wait a minute or two. The address is `https://<owner>.github.io/<repository>/`.
-4. Optional: set `repository:` in `data/site.yml` to show a "Suggest a paper" link in the footer.
+## What you will find
 
-All links between pages are relative, so the repository can have any name.
-
-## Preview on your computer
-
-Opening `index.html` by double-click does not work, because browsers block pages from loading data files that way. Start a small server instead:
-
-```
-python -m http.server 8000
-```
-
-Then open <http://localhost:8000>.
-
-## Where to change what
-
-| To change | Edit |
+| Page | What it is for |
 |---|---|
-| Papers | `data/papers/` (one file per stage) |
-| Stages, topics, map lines, study material per topic | `data/topics.yml` |
-| Vocabulary | `data/concepts.yml` |
-| Graph properties and equations | `data/properties.yml` |
-| Debates | `data/debates.yml` |
-| Table that matches the two courses | `data/courses.yml` |
-| Videos, code, assignments | `data/resources.yml` |
-| Books and benchmarks | `data/books-benchmarks.yml` |
-| Logo, menu, footer, URL shortcuts | `data/site.yml` |
-| Page headings and introductions | the `.html` file of that page |
-| Colours | the top of `assets/css/site.css` |
+| [Roadmap](https://nslab-cuk.github.io/gnn-reading-list/) | See which topics to learn first, and how they connect. |
+| [Concepts](https://nslab-cuk.github.io/gnn-reading-list/concepts.html) | Learn the vocabulary and the key equations, and try an interactive demo of what depth does to a GNN. |
+| [Reading list](https://nslab-cuk.github.io/gnn-reading-list/papers.html) | Browse more than 200 papers. Each has a short note, a priority and, where available, videos, code and notebooks. |
+| [Debates](https://nslab-cuk.github.io/gnn-reading-list/debates.html) | Compare papers that disagree. Useful for a reading group. |
+| [Courses and code](https://nslab-cuk.github.io/gnn-reading-list/courses.html) | Find lectures, tutorials, assignments, books and benchmarks. |
 
-## Add a paper
+## How to use it
 
-Open the file of its stage in `data/papers/` and copy a block:
+1. **New to GNNs?** Start with *Orientation* on the roadmap, then work through *Core models* and *What limits GNNs*.
+2. **Short of time?** Read only the papers marked **Essential**. Come back later for **Recommended** and **Optional**.
+3. **Working on an application?** Point at it on the roadmap to see what to learn first, and which other topics it uses.
+4. **Keep track.** Tick the papers you have read. A progress bar shows how far you are. Your progress is saved in your own browser, and you can export it to a file and import it on another device.
 
-```yaml
-- id: gcn                      # unique, lower case, used in debates.yml
-  topic: spectral-gnns         # a topic id from data/topics.yml, in the same stage
-  priority: essential          # essential, recommended or optional
-  name: GCN                    # short name shown as the link
-  title: Semi-Supervised Classification with Graph Convolutional Networks
-  authors: Kipf and Welling
-  venue: ICLR 2017
-  link: https://arxiv.org/abs/1609.02907
-  note: One sentence on why to read it.
-  support:                     # optional: videos, articles, notebooks or code
-  - label: 'Video: Aladdin Persson (27 min)'
-    url: https://www.youtube.com/watch?v=5SintlY9hbY
-```
+## Topics
 
-Put quotes around text that contains a colon followed by a space, such as `title: 'DeepWalk: Online Learning of Social Representations'`.
+| Stage | Topics |
+|---|---|
+| **Start here** | [Orientation](https://nslab-cuk.github.io/gnn-reading-list/papers.html#orientation) |
+| **Core models** | [Shallow graph models](https://nslab-cuk.github.io/gnn-reading-list/papers.html#shallow-models), [Spectral GNNs](https://nslab-cuk.github.io/gnn-reading-list/papers.html#spectral-gnns), [Spatial GNNs](https://nslab-cuk.github.io/gnn-reading-list/papers.html#spatial-gnns), [Attentive GNNs](https://nslab-cuk.github.io/gnn-reading-list/papers.html#attentive-gnns), [Graph autoencoders](https://nslab-cuk.github.io/gnn-reading-list/papers.html#graph-autoencoders), [Graph pooling](https://nslab-cuk.github.io/gnn-reading-list/papers.html#graph-pooling) |
+| **What limits GNNs** | [Receptive field and over-smoothing](https://nslab-cuk.github.io/gnn-reading-list/papers.html#over-smoothing), [Over-squashing](https://nslab-cuk.github.io/gnn-reading-list/papers.html#over-squashing), [Heterophily](https://nslab-cuk.github.io/gnn-reading-list/papers.html#heterophily), [Expressive power: basics](https://nslab-cuk.github.io/gnn-reading-list/papers.html#expressive-power), [Sampling and scalability](https://nslab-cuk.github.io/gnn-reading-list/papers.html#scalability) |
+| **Graph transformers** | [Foundations of graph transformers](https://nslab-cuk.github.io/gnn-reading-list/papers.html#graph-transformers), [GNNs with graph transformers](https://nslab-cuk.github.io/gnn-reading-list/papers.html#hybrid-transformers), [Structure-aware graph transformers](https://nslab-cuk.github.io/gnn-reading-list/papers.html#structure-aware-transformers), [Sampling strategies for graph transformers](https://nslab-cuk.github.io/gnn-reading-list/papers.html#scalable-transformers) |
+| **Advanced topics** | [Pre-training GNNs](https://nslab-cuk.github.io/gnn-reading-list/papers.html#pre-training), [Expressive GNNs](https://nslab-cuk.github.io/gnn-reading-list/papers.html#expressive-gnns), [Explainable GNNs](https://nslab-cuk.github.io/gnn-reading-list/papers.html#explainability), [Few-shot learning on graphs](https://nslab-cuk.github.io/gnn-reading-list/papers.html#few-shot), [Robustness and generalisation](https://nslab-cuk.github.io/gnn-reading-list/papers.html#robustness), [Heterogeneous and knowledge graphs](https://nslab-cuk.github.io/gnn-reading-list/papers.html#knowledge-graphs), [Temporal and spatio-temporal GNNs](https://nslab-cuk.github.io/gnn-reading-list/papers.html#temporal-graphs), [Graph generation](https://nslab-cuk.github.io/gnn-reading-list/papers.html#graph-generation), [Graph foundation models and LLMs](https://nslab-cuk.github.io/gnn-reading-list/papers.html#foundation-models) |
+| **Applications** | [Molecules and biology](https://nslab-cuk.github.io/gnn-reading-list/papers.html#molecules), [Chemistry and chemical processes](https://nslab-cuk.github.io/gnn-reading-list/papers.html#chemical-processes), [Physics and materials](https://nslab-cuk.github.io/gnn-reading-list/papers.html#physics), [Social networks](https://nslab-cuk.github.io/gnn-reading-list/papers.html#social-networks), [Fraud detection](https://nslab-cuk.github.io/gnn-reading-list/papers.html#fraud-detection), [Recommendation](https://nslab-cuk.github.io/gnn-reading-list/papers.html#recommendation) |
+| **Discussion papers** | [Critiques, benchmarks and positions](https://nslab-cuk.github.io/gnn-reading-list/papers.html#discussion) |
 
-Links get their icon from the address. For a book, benchmark or dataset, add `icon: book` or `icon: benchmark` under the `url`. `video`, `slides`, `colab`, `code` and `assignment` work too, for addresses that are not recognised.
+## Suggest a paper
 
-## Add a topic
+Is a good paper missing, or is a link broken? [Open an issue](https://github.com/NSLab-CUK/gnn-reading-list/issues/new) with the title, a link, and one sentence on why it is worth reading.
 
-Add a block under its stage in `data/topics.yml`. The ids listed under `needs`, each with a short reason, become the lines on the map. List only direct needs: if A needs B, and B needs C, do not list C under A. Topics listed under `uses` are not required, but their ideas appear in the papers. They become dashed lines. Then give papers the new topic id.
-
-## Move to a new course year
-
-The course addresses are defined once, under `url_shortcuts` in `data/site.yml`. Change them there, then check that the file names in the new course are the same. The course names and years on the Courses page are in `courses.html`.
-
-## Check your changes
-
-```
-pip install pyyaml
-python tools/check.py
-```
-
-This finds missing fields, repeated ids, unknown topics and wrong paper ids. GitHub runs the same check on every push. If a data file has a mistake, the page also shows a message that names the file.
-
-## Folders
-
-```
-index.html, papers.html, ... one file per page
-data/                        all content
-assets/js/common.js          loading data, header and footer
-assets/js/<page>.js          the code of one page
-assets/js/depth-demo.js      the slider demo on the Concepts page
-assets/js/progress.js        remembers which papers a visitor has read
-assets/css/site.css          the look of the site
-assets/vendor/               js-yaml and KaTeX, unchanged copies
-tools/check.py               checks the data files
-```
+To edit the site yourself, see the [development guide](development.md).
