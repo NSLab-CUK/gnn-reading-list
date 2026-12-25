@@ -9,7 +9,7 @@ There is no build step. The pages are plain HTML, and all content is in YAML fil
 1. Create a repository on GitHub and push these files to the `main` branch. Keep the hidden files `.nojekyll` and `.github`.
 2. Open **Settings → Pages**. Under **Source**, choose **Deploy from a branch**, then `main` and `/ (root)`.
 3. Wait a minute or two. The address is `https://<owner>.github.io/<repository>/`.
-4. Optional: set `repository:` in `data/site.yml` to show "Suggest a paper" and "Edit this site" in the footer.
+4. Optional: set `repository:` in `data/site.yml` to show a "Suggest a paper" link in the footer.
 
 All links between pages are relative, so the repository can have any name.
 

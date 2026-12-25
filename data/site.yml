@@ -5,7 +5,7 @@ logo_alt: Network Science Lab, The Catholic University of Korea
 logo_link: https://nslab-cuk.github.io/
 
 # Optional. The address of the GitHub repository.
-# When set, the footer shows "Suggest a paper" and "Edit this site" links.
+# When set, the footer shows a "Suggest a paper" link.
 repository: https://github.com/NSLab-CUK/gnn-reading-list
 
 menu:

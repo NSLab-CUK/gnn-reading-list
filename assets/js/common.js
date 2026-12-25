@@ -89,7 +89,7 @@ function drawHeader(site) {
 function drawFooter(site) {
   const repo = site.repository;
   const repoLinks = repo
-    ? `<p>${link(`${repo}/issues/new`, 'Suggest a paper')} · ${link(repo, 'Edit this site')}</p>`
+    ? `<p>${link(`${repo}/issues/new`, 'Suggest a paper')}</p>`
     : '';
   $('#site-footer').innerHTML = `
     <div class="wrap">
