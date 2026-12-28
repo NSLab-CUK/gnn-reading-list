@@ -9,6 +9,24 @@
   - where-did-the-gap-go
   discuss: How much of the reported gap comes from tuning, and where does global attention still help?
 
+- question: Do long-range benchmarks really test over-squashing?
+  for:
+  - long-range-graph-benchmark
+  - drew
+  against:
+  - where-did-the-gap-go
+  - grip
+  discuss: If a model improves on a long-range benchmark, how would you show that it used distant nodes, and not better tuning?
+
+- question: Does curvature explain over-squashing?
+  for:
+  - over-squashing-and-bottlenecks-via-curvature
+  - borf
+  against:
+  - grip
+  - oversmoothing-oversquashing-heterophily-long-range-and-more
+  discuss: GRIP tests one curvature measure and one rewiring method. Would the result hold for Ollivier-Ricci curvature and BORF?
+
 - question: Is over-smoothing why deep GNNs fail?
   for:
   - gnns-exponentially-lose-expressive-power

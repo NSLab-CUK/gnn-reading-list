@@ -123,6 +123,19 @@
   link: https://arxiv.org/abs/2502.14546
   note: Argues that current benchmarks misdirect the field.
 
+- id: grip
+  topic: discussion
+  priority: recommended
+  name: Get a GRIP (TRIP and GRIP)
+  title: 'Get a GRIP, this will be a long TRIP: A Quantifiable Long-Range Framework for Verifying Over-squashing'
+  authors: Hernandez Caralt et al.
+  venue: NeurIPS 2026
+  link: https://arxiv.org/abs/2610.03556
+  note: Sets four conditions for a truly long-range task, finds that common benchmarks do not verifiably meet them all, and builds tasks that do.
+  support:
+  - label: 'Code: official'
+    url: https://github.com/ferranhernandezc/graph-grip
+
 - id: benchmarking-graph-neural-networks
   topic: discussion
   priority: recommended
